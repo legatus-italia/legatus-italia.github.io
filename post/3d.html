@@ -29,7 +29,7 @@ r.setPixelRatio(2); r.setSize(W,H); r.toneMapping=THREE.ACESFilmicToneMapping; r
 r.shadowMap.enabled=true; r.shadowMap.type=THREE.PCFSoftShadowMap; st.prepend(r.domElement);
 const sc=new THREE.Scene(); sc.background=new THREE.Color('#040B18'); sc.fog=new THREE.Fog('#040B18',14,30);
 const pm=new THREE.PMREMGenerator(r); sc.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
-const cam=new THREE.PerspectiveCamera(30,W/H,0.1,100); cam.position.set(1.2,2.6,12.5); cam.lookAt(3.2,0.2,0);
+const cam=new THREE.PerspectiveCamera(30,W/H,0.1,100); cam.position.set(2.2,2.4,13); cam.lookAt(4.2,0.1,0);
 
 // logo shapes (viewBox 100, y down) -> extrude
 function shp(pts){const s=new THREE.Shape(); pts.forEach((p,i)=>{const x=(p[0]-50)/18,y=-(p[1]-50)/18; i?s.lineTo(x,y):s.moveTo(x,y)}); s.closePath(); return s;}
@@ -42,12 +42,12 @@ const mB=new THREE.MeshPhysicalMaterial({color:'#1F6BFF',emissive:'#1F6BFF',emis
 const gL=new THREE.ExtrudeGeometry(shp(Lpts),ex), gB=new THREE.ExtrudeGeometry(shp(Bpts),ex);
 const L=new THREE.Mesh(gL,mL), B=new THREE.Mesh(gB,mB); B.position.z=0.35;
 [L,B].forEach(m=>{m.castShadow=true;m.receiveShadow=true;logo.add(m)});
-logo.position.set(4.6,0.45,0); logo.rotation.set(-0.12,-0.55,0.03); logo.scale.setScalar(1.25); sc.add(logo);
+logo.position.set(6.4,0.25,0); logo.rotation.set(-0.1,-0.42,0.03); logo.scale.setScalar(0.92); sc.add(logo);
 
 // glow under logo
 const glowTex=(()=>{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');const gr=g.createRadialGradient(128,128,0,128,128,128);gr.addColorStop(0,'rgba(31,107,255,.9)');gr.addColorStop(.4,'rgba(31,107,255,.25)');gr.addColorStop(1,'rgba(31,107,255,0)');g.fillStyle=gr;g.fillRect(0,0,256,256);return new THREE.CanvasTexture(c)})();
 const glow=new THREE.Mesh(new THREE.PlaneGeometry(9,9),new THREE.MeshBasicMaterial({map:glowTex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));
-glow.rotation.x=-Math.PI/2; glow.position.set(4.6,-2.24,0); sc.add(glow);
+glow.rotation.x=-Math.PI/2; glow.position.set(6.4,-2.24,0); sc.add(glow);
 
 // floor
 const fl=new THREE.Mesh(new THREE.PlaneGeometry(60,60),new THREE.MeshStandardMaterial({color:'#07152B',roughness:0.35,metalness:0.6}));
@@ -60,14 +60,14 @@ function label(txt,bg,fg){const c=document.createElement('canvas');c.width=512;c
  g.fillStyle=fg;g.font='700 38px Archivo, sans-serif';g.textBaseline='middle';g.fillText(txt,58,70);
  g.fillStyle='rgba(11,31,59,.16)';[150,196,242].forEach((y,i)=>{g.beginPath();g.roundRect(36,y,[400,330,220][i],22,11);g.fill()});
  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t;}
-const cards=[['PEC','#1F6BFF','#fff',[1.2,1.9,-1.2],[0.25,0.5,-0.25]],['EMAIL','#0B1F3B','#fff',[0.6,-0.2,0.6],[-0.15,0.65,0.12]],['PDF','#7FA8FF','#0B1F3B',[1.9,-1.35,-0.4],[0.4,0.35,0.2]]];
+const cards=[['PEC','#1F6BFF','#fff',[3.3,1.7,-1.2],[0.25,0.5,-0.25]],['EMAIL','#0B1F3B','#fff',[2.9,-0.15,0.6],[-0.15,0.65,0.12]],['PDF','#7FA8FF','#0B1F3B',[3.9,-1.4,-0.4],[0.4,0.35,0.2]]];
 const side=new THREE.MeshPhysicalMaterial({color:'#DDE3EE',roughness:0.3,clearcoat:0.6});
 cards.forEach(([t,bg,fg,p,rt])=>{const m=new THREE.Mesh(new RoundedBoxGeometry(1.9,1.2,0.06,4,0.06),[side,side,side,side,new THREE.MeshPhysicalMaterial({map:label(t,bg,fg),roughness:0.35,clearcoat:0.5}),side]);
  m.position.set(...p); m.rotation.set(...rt); m.castShadow=true; sc.add(m);});
 
 // light trails cards -> logo
 const trailM=new THREE.MeshBasicMaterial({color:'#7FA8FF',transparent:true,opacity:0.55});
-[[1.2,1.9,-1.2],[0.6,-0.2,0.6],[1.9,-1.35,-0.4]].forEach(p=>{const c=new THREE.CatmullRomCurve3([new THREE.Vector3(...p),new THREE.Vector3((p[0]+4.4)/2,p[1]*0.4+0.6,0.3),new THREE.Vector3(3.9,0.5,0.4)]);
+[[3.3,1.7,-1.2],[2.9,-0.15,0.6],[3.9,-1.4,-0.4]].forEach(p=>{const c=new THREE.CatmullRomCurve3([new THREE.Vector3(...p),new THREE.Vector3((p[0]+5.6)/2,p[1]*0.4+0.5,0.3),new THREE.Vector3(5.5,0.3,0.4)]);
  sc.add(new THREE.Mesh(new THREE.TubeGeometry(c,60,0.012,8,false),trailM));});
 // particles
 const pg=new THREE.BufferGeometry(),N=260,pa=new Float32Array(N*3);for(let i=0;i<N;i++){pa[i*3]=Math.random()*14-2;pa[i*3+1]=Math.random()*7-2;pa[i*3+2]=Math.random()*8-6}
