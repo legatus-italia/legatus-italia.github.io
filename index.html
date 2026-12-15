@@ -1,0 +1,1902 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Sito Legatus 2.0</title>
+<style>
+/* SITO-P3 (04/12/2026, Alessandro: «aggiorna il sito, credo ci sia da cambiare solo la grafica»): la grafica del programma e della
+   pagina di installazione. Blu notte e blu Legatus, Segoe UI Variable (niente caratteri scaricati), riquadri bianchi senza bordo con
+   angoli da 24 sul fondo grigio chiaro, pulsanti a pastiglia e uno solo pieno per schermata, niente bagliori né sfumature. */
+:root {
+  --navy: #0B1F3B; --navy-2: #12294A; --line-navy: #22385C;
+  --blue: #1F6BFF; --blue-hover: #1A5DE0; --blue-hi: #7FA8FF;
+  --on-navy: #FFFFFF; --on-navy-soft: #B8C4D6;
+  --bg: #F2F4F8; --card: #FFFFFF; --side: #F2F4F8; --line: #E3E7EE;
+  --ink: #0B1F3B; --soft: #4B5869;
+  --tint: #E8F0FF; --tint-ink: #1F5FE0;
+  --amber: #B45309; --amber-soft: #FFF4E0;
+  --red: #C42B1C; --red-soft: #FDECEA;
+  --green: #15803D;
+  --shadow: 0 1px 2px rgba(11, 31, 59, .06), 0 14px 34px -22px rgba(11, 31, 59, .35);
+  --head: "Segoe UI Variable Display", "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --text: "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --r: 24px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0A0D14; --card: #121722; --side: #171D2A; --line: #232B3A; --ink: #EEF2F8; --soft: #A5B0C2; --blue: #4D8BFF; --blue-hover: #3B7BF5;
+  --tint: #16233D; --tint-ink: #9DBCFF; --amber: #F2B25C; --amber-soft: #33240F; --red: #FF8A80; --red-soft: #3A1714; --green: #4ADE80;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .4); color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0A0D14; --card: #121722; --side: #171D2A; --line: #232B3A; --ink: #EEF2F8; --soft: #A5B0C2; --blue: #4D8BFF; --blue-hover: #3B7BF5;
+  --tint: #16233D; --tint-ink: #9DBCFF; --amber: #F2B25C; --amber-soft: #33240F; --red: #FF8A80; --red-soft: #3A1714; --green: #4ADE80;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .4); color-scheme: dark; }
+* { box-sizing: border-box; }
+
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--text); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; text-wrap: pretty; }
+.wrap { max-width: 1160px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px), 4vw); padding-right: max(16px, env(safe-area-inset-right, 0px), 4vw); }
+@media (min-width: 1240px) { .wrap { padding-left: 40px; padding-right: 40px; } }
+h1, h2, h3 { font-family: var(--head); font-weight: 650; letter-spacing: -.02em; line-height: 1.12; text-wrap: balance; margin: 0; }
+.mono { font-variant-numeric: tabular-nums; }
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 8px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 24px; border-radius: 999px; background: var(--blue); color: #FFFFFF; font-weight: 600; font-size: 16px; text-decoration: none; }
+.btn:hover { background: var(--blue-hover); }
+.btn.small { min-height: 40px; padding: 0 18px; font-size: 15px; }
+.lnk { font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; }
+
+/* Testata blu notte, come la barra del programma */
+.top { background: var(--navy); color: var(--on-navy); }
+.nav { display: flex; align-items: center; gap: 24px; padding-block: 16px; font-size: 15px; }
+.logo { display: inline-flex; align-items: center; gap: 12px; font-family: var(--head); font-weight: 500; letter-spacing: .32em; font-size: 15px; color: var(--on-navy); white-space: nowrap; }
+.logo svg { width: 28px; height: 28px; --logo-ink: #FFFFFF; --logo-blue: #7FA8FF; }
+.logo .lam { color: var(--blue-hi); }
+.nav a { color: var(--on-navy-soft); text-decoration: none; }
+.nav a:hover { color: var(--on-navy); }
+.nav .sp { flex: 1; }
+/* Il pulsante pieno della schermata è quello della testata: in alto il gemello è a contorno. */
+.nav .btn { background: transparent; color: #FFFFFF; min-height: 40px; padding: 0 18px; font-size: 15px; box-shadow: inset 0 0 0 1px #3A5480; }
+.nav .btn:hover { background: var(--navy-2); }
+.hero { padding-block: clamp(40px, 7vw, 80px) 0; }
+.hero h1 { font-size: clamp(42px, 7vw, 92px); line-height: 1.02; font-weight: 300; color: #FFFFFF; letter-spacing: -.035em; }
+.hero h1 span:first-child { font-weight: 700; }
+.hero h1 .third { display: block; color: var(--blue-hi); }
+.hero .under { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 48px; margin-top: 28px; }
+.hero p { margin: 0; max-width: 36em; color: var(--on-navy-soft); font-size: clamp(18px, 1.7vw, 20px); }
+.hero .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; }
+.hero .acts .lnk { color: #FFFFFF; }
+.stage { position: relative; margin-top: 52px; margin-bottom: -190px; z-index: 2; }
+.window { position: relative; border-radius: 16px; overflow: hidden; background: var(--card); box-shadow: 0 1px 2px rgba(3, 10, 24, .2), 0 30px 60px -30px rgba(3, 10, 24, .55); }
+.window img { display: block; width: 100%; height: auto; }
+.note-chip { position: absolute; display: grid; gap: 2px; padding: 12px 16px; border-radius: 16px; background: var(--card); color: var(--ink); box-shadow: var(--shadow), 0 18px 40px -20px rgba(3, 10, 24, .5); font-size: 14px; line-height: 1.3; white-space: nowrap; }
+.note-chip b { font-family: var(--head); font-size: 16px; font-weight: 650; }
+.note-chip span { font-size: 13px; color: var(--soft); font-variant-numeric: tabular-nums; }
+.note-chip.a { left: -28px; top: 66%; }
+.note-chip.b { right: -28px; bottom: 16%; }
+.note-chip.b b { color: var(--blue); }
+main > .log:first-child { padding-top: 260px; }
+/* La finestra in alto si usa: linguette e tema sopra, il menu della schermata si clicca davvero. */
+.demo { position: relative; }
+.demo-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; margin-bottom: 14px; }
+.demo-tabs { position: relative; display: flex; flex-wrap: wrap; gap: 2px; padding: 4px; border-radius: 999px; background: var(--navy-2); }
+.demo-tabs button, .demo-themes button { position: relative; z-index: 1; border: 0; background: transparent; color: var(--on-navy-soft); font: 600 14.5px/1 var(--text); min-height: 36px; padding: 0 16px; border-radius: 999px; cursor: pointer; transition: color .25s; }
+.demo-tabs button[aria-selected="true"] { color: #FFFFFF; }
+.demo-tabs button:hover, .demo-themes button:hover { color: #FFFFFF; }
+.demo-ink { position: absolute; z-index: 0; top: 0; left: 0; height: 36px; width: 0; border-radius: 999px; background: #2A4775; transition: transform .45s cubic-bezier(.2, .8, .2, 1), width .45s cubic-bezier(.2, .8, .2, 1); }
+.demo-themes { display: flex; gap: 2px; padding: 4px; border-radius: 999px; background: var(--navy-2); }
+.demo-themes button { display: inline-flex; align-items: center; gap: 8px; }
+.demo-themes button[aria-checked="true"] { background: #2A4775; color: #FFFFFF; }
+.sw { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .45); }
+.sw-chiaro { background: #F2F4F8; } .sw-scuro { background: #0A0D14; }
+.demo-tabs button:focus-visible, .demo-themes button:focus-visible { outline: 2px solid var(--blue-hi); outline-offset: 2px; }
+.shots { position: relative; aspect-ratio: 1536 / 864; max-width: 100%; }
+.shots .shot { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hot { position: absolute; inset: 0; pointer-events: none; }
+.hot button { position: absolute; left: .78%; width: 12.3%; height: 4.63%; border: 0; border-radius: 8px; background: transparent; cursor: pointer; pointer-events: auto; transition: background-color .2s, box-shadow .2s; }
+.hot button:hover { background: rgba(31, 107, 255, .12); box-shadow: inset 0 0 0 1.5px rgba(31, 107, 255, .5); }
+/* Il suggerimento sta nel vuoto del menu, sotto le voci, e indica in su: non copre la pagina. */
+.demo-hint { position: absolute; left: 1.4%; top: 43%; padding: 8px 14px 8px 28px; border-radius: 999px; background: var(--blue); color: #FFFFFF; font: 600 13.5px/1.2 var(--text); white-space: nowrap; pointer-events: none; }
+.demo-hint::before { content: ""; position: absolute; left: 22px; top: -4px; width: 10px; height: 10px; background: var(--blue); transform: rotate(45deg); border-radius: 2px; }
+.demo-hint::after { content: ""; position: absolute; left: 12px; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; background: #FFFFFF; }
+.demo-hint.is-gone { opacity: 0; transform: translateX(-6px); transition: opacity .3s, transform .3s; }
+.hero .demo-caption { margin: 14px 0 0; max-width: none; min-height: 1.5em; color: var(--soft); font-size: 15px; text-align: center; }
+@media (prefers-reduced-motion: no-preference) {
+  .shots .shot.is-in { animation: shot-in .5s cubic-bezier(.2, .8, .2, 1) both; }
+  .shots .shot.is-theme { animation: shot-theme .7s cubic-bezier(.65, 0, .35, 1) both; }
+  @keyframes shot-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes shot-theme { from { clip-path: circle(0% at var(--cx, 85%) var(--cy, 0%)); } to { clip-path: circle(150% at var(--cx, 85%) var(--cy, 0%)); } }
+  .demo-hint:not(.is-gone) { animation: hint 2.2s ease-in-out infinite; }
+  @keyframes hint { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+  .demo-caption.is-new { animation: cap .45s ease both; }
+  @keyframes cap { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  .stage { animation: rise .9s cubic-bezier(.2, .8, .2, 1) both; }
+  .note-chip { animation: rise .9s .25s cubic-bezier(.2, .8, .2, 1) both; }
+  @keyframes rise { from { transform: translateY(24px); } to { transform: none; } }
+  .btn, .nav a { transition: color .15s, background-color .15s; }
+}
+@media (max-width: 860px) { .demo-bar { justify-content: center; } .demo-tabs { flex-wrap: nowrap; max-width: 100%; overflow-x: auto; scrollbar-width: none; } .demo-tabs::-webkit-scrollbar { display: none; } .demo-tabs button { flex: none; } .demo-hint, .demo-caption { display: none; } }
+@media (max-width: 560px) { .demo-tabs button, .demo-themes button { padding: 0 12px; font-size: 13.5px; } }
+/* La fascia blu finisce a metà della schermata: il resto scende sul fondo chiaro. */
+.top { background: linear-gradient(var(--navy) calc(100% - 230px), var(--bg) calc(100% - 230px)); }
+html.legal-on .top { background: var(--navy); }
+@media (max-width: 1240px) { .note-chip.a { left: 12px; } .note-chip.b { right: 12px; } }
+@media (max-width: 860px) { .top { background: linear-gradient(var(--navy) calc(100% - 90px), var(--bg) calc(100% - 90px)); } .stage { margin-top: 36px; margin-bottom: -70px; } main > .log:first-child { padding-top: 120px; } .note-chip { display: none; } .hero { padding-top: 40px; } }
+
+/* Le sezioni: a sinistra il titolo, a destra un riquadro bianco. */
+.log { padding-block: 72px 24px; }
+.split { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 48px; align-items: start; }
+.split h2 { font-size: clamp(30px, 3.4vw, 42px); line-height: 1.06; font-weight: 650; }
+.split .lead { margin: 14px 0 0; color: var(--soft); }
+.card, ol.rows, .spec table, .lines, .plans, .faq dl, .people, .formcard { background: var(--card); border-radius: var(--r); box-shadow: var(--shadow); }
+ol.rows { list-style: none; margin: 0; padding: 6px 24px; }
+ol.rows li { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 18px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--line); }
+ol.rows li:last-child { border-bottom: 0; }
+ol.rows time { font-size: 15px; color: var(--soft); font-variant-numeric: tabular-nums; }
+ol.rows code { font: 600 13.5px/1 var(--text); padding: 6px 12px; border-radius: 999px; background: var(--tint); color: var(--tint-ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+ol.rows code.warn { background: var(--red-soft); color: var(--red); }
+
+/* La scheda */
+.spec { padding-block: 56px; }
+table { width: 100%; border-collapse: collapse; }
+.spec table { padding: 6px 24px; border-collapse: separate; border-spacing: 0; }
+th, td { text-align: left; vertical-align: top; padding: 15px 0; border-bottom: 1px solid var(--line); }
+.spec tr:last-child th, .spec tr:last-child td { border-bottom: 0; }
+th { width: 150px; font-size: 15px; font-weight: 600; color: var(--soft); padding-right: 20px; }
+
+/* Squadra */
+.team .wrap { padding-block: 56px; }
+.lines { display: grid; padding: 6px 24px; }
+.lines p { margin: 0; padding: 18px 0; border-bottom: 1px solid var(--line); font-family: var(--head); font-size: clamp(20px, 2.1vw, 25px); line-height: 1.2; font-weight: 600; letter-spacing: -.01em; }
+.lines p:last-child { border-bottom: 0; }
+.lines p small { display: block; margin-top: 4px; font-family: var(--text); font-size: 15.5px; font-weight: 400; letter-spacing: 0; color: var(--soft); }
+
+/* Prezzi */
+.price { padding-block: 56px; }
+.plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.plan { padding: 28px; }
+.plans.one { grid-template-columns: minmax(0, 1fr); }
+.plans.one .plan ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 28px; }
+@media (max-width: 640px) { .plans.one .plan ul { grid-template-columns: minmax(0, 1fr); } }
+.plan h3 { font-size: 22px; font-weight: 650; }
+.plan .eur { margin: 10px 0 16px; font-family: var(--head); font-size: 60px; font-weight: 300; letter-spacing: -.035em; line-height: 1; font-variant-numeric: tabular-nums; }
+.plan .eur small { font-family: var(--text); font-size: 15px; font-weight: 400; letter-spacing: 0; color: var(--soft); }
+.plan ul { margin: 0; padding-left: 18px; color: var(--soft); }
+.plan li { margin: 4px 0; }
+.plan li::marker { color: var(--blue); }
+.trial { margin: 16px 0 0; padding: 0 4px; color: var(--soft); }
+.trial b { color: var(--ink); }
+
+/* Domande */
+.faq { padding-block: 8px 72px; }
+.faq dl { margin: 0; padding: 6px 28px; }
+.faq dl > div { display: grid; grid-template-columns: minmax(0, 312px) minmax(0, 1fr); gap: 48px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.faq dl > div:last-child { border-bottom: 0; }
+.faq dt { font-family: var(--head); font-size: 19px; font-weight: 650; line-height: 1.25; }
+.faq dd { margin: 0; color: var(--soft); max-width: 38em; }
+.faq dd .lnk { color: var(--blue); }
+
+footer.foot { background: var(--navy); color: var(--on-navy-soft); max-width: none; margin: 0; padding-block: 28px; font-size: 14px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; }
+.foot a { color: var(--on-navy-soft); }
+.foot a:hover { color: var(--on-navy); }
+
+@media (max-width: 860px) {
+  .hero, .split, .faq dl > div { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .faq dl > div { gap: 6px; }
+  .nav a:not(.btn) { display: none; }
+  .plans { grid-template-columns: minmax(0, 1fr); }
+  ol.rows li { grid-template-columns: 48px minmax(0, 1fr); }
+  ol.rows code { grid-column: 2; justify-self: start; }
+  th { width: 104px; }
+  ol.rows, .spec table, .lines, .faq dl { padding-inline: 18px; }
+  .plan { padding: 22px; }
+}
+
+/* Contatti e modulo */
+.i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.lang { display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--navy-2); }
+.lang button { border: 0; background: transparent; color: var(--on-navy-soft); font: 600 13px/1 var(--text); min-width: 36px; min-height: 30px; border-radius: 999px; cursor: pointer; }
+.lang button[aria-pressed="true"] { background: #2A4775; color: #FFFFFF; }
+.contact { padding-block: 56px 80px; }
+.people { display: grid; margin-top: 28px; padding: 4px 20px; }
+/* Nome e numero accanto alla lettera, i tre pulsanti sotto: nella colonna stretta il numero non va a capo. */
+.person { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 10px 14px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--line); position: relative; }
+.person .pacts { grid-column: 2; }
+.person .num { display: block; white-space: nowrap; }
+.person:last-child { border-bottom: 0; }
+.person .av { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--tint); color: var(--tint-ink); font-weight: 650; }
+.person b { display: block; font-family: var(--head); font-size: 18px; font-weight: 650; }
+.person .num { color: var(--soft); font-size: 14.5px; }
+.pacts { display: flex; gap: 6px; }
+.pact { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; min-width: 40px; justify-content: center; padding: 0 12px; border: 0; border-radius: 999px; background: var(--side); color: var(--ink); font: 600 14px var(--text); text-decoration: none; cursor: pointer; }
+.pact:hover { background: var(--line); }
+.pact.wa { color: var(--green); }
+.copied { position: absolute; right: 0; bottom: -2px; font-size: 12px; color: var(--soft); }
+.formcard { padding: 28px; }
+.formcard h3 { font-size: 24px; font-weight: 650; margin-bottom: 16px; }
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; }
+.field { display: grid; gap: 6px; margin-bottom: 14px; }
+.fields .field { margin-bottom: 0; }
+.field label, .lbl2 { font-size: 14px; font-weight: 600; }
+.opt { font-weight: 400; color: var(--soft); }
+.field input, .field select, .field textarea { width: 100%; min-height: 44px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); font: 15.5px var(--text); }
+.field textarea { min-height: 84px; resize: vertical; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: 2px solid var(--blue); outline-offset: 0; border-color: var(--blue); }
+.slots { display: grid; gap: 8px; margin: 18px 0; }
+.chiprow { display: flex; flex-wrap: wrap; gap: 6px; }
+.chipbtn { min-height: 38px; padding: 4px 14px; border: 0; border-radius: 999px; background: var(--side); color: var(--ink); font: 600 14px var(--text); cursor: pointer; }
+.chipbtn:hover:not(:disabled) { background: var(--line); }
+.chipbtn small { margin-left: 6px; font-weight: 400; color: var(--soft); }
+.chipbtn[aria-pressed="true"] { background: var(--tint); color: var(--tint-ink); box-shadow: inset 0 0 0 1.5px var(--blue); }
+.chipbtn[aria-pressed="true"] small { color: var(--tint-ink); }
+.chipbtn:disabled { opacity: .45; cursor: default; }
+.slotnote { margin: 0; font-size: 14px; color: var(--soft); }
+/* Il testo del consenso scorre come una frase (in un flex il collegamento si staccava dalle parole intorno). */
+.consent { display: block; position: relative; padding-left: 28px; font-size: 14.5px; color: var(--soft); margin: 4px 0 18px; }
+.consent input { position: absolute; left: 0; top: 3px; margin: 0; width: 16px; height: 16px; }
+/* La domanda sull'inglese si vede solo con il sito in inglese. */
+html:not([lang="en"]) [data-en-only] { display: none; }
+html:not([lang="en"]) .faq dl > div:nth-last-child(2) { border-bottom: 0; }
+.consent a { color: var(--blue); }
+.form-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.form-foot button { border: 0; cursor: pointer; font: inherit; font-weight: 600; }
+#form-status { margin: 0; font-size: 14px; color: var(--soft); }
+.thanks { display: grid; gap: 10px; justify-items: start; }
+.thanks h3 { font-size: 26px; margin: 0; }
+.thanks p { color: var(--soft); margin: 0; }
+@media (max-width: 860px) { .fields { grid-template-columns: minmax(0, 1fr); } .lang button { min-width: 40px; min-height: 40px; } .formcard { padding: 22px; } }
+
+/* Note legali (#privacy, #termini, #dpa): pagine a parte */
+.legal { display: none; }
+html.legal-on main { display: none !important; }
+html.legal-on[data-legal=privacy] #privacy, html.legal-on[data-legal=termini] #termini, html.legal-on[data-legal=dpa] #dpa { display: block; }
+.lg-hero { background: var(--navy); color: var(--on-navy); }
+.lg-hero .wrap { padding-block: 40px 44px; }
+.lg-pages { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 26px; padding: 4px; border-radius: 999px; background: var(--navy-2); width: fit-content; max-width: 100%; }
+.lg-pages a { font-size: 14.5px; font-weight: 600; padding: 8px 16px; border-radius: 999px; color: var(--on-navy-soft); text-decoration: none; }
+.lg-pages a:hover { color: #FFFFFF; }
+.lg-pages a[aria-current=page] { background: #2A4775; color: #FFFFFF; }
+.lg-back { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: var(--on-navy-soft); text-decoration: none; margin-bottom: 20px; }
+.lg-back:hover { color: #FFFFFF; }
+.lg-back svg { transform: scaleX(-1); }
+.lg-over { display: block; font-size: 15px; font-weight: 600; color: var(--on-navy-soft); }
+.legal h1 { font-size: clamp(36px, 5.6vw, 60px); font-weight: 300; letter-spacing: -.035em; margin-top: 10px; color: #FFFFFF; }
+.lg-lead { font-size: clamp(18px, 1.7vw, 20px); color: var(--on-navy-soft); max-width: 56ch; margin: 14px 0 0; }
+.lg-draft { display: block; margin: 22px 0 0; padding: 12px 16px; border-radius: 16px; background: var(--amber-soft); color: var(--ink); font-size: 15px; max-width: 68ch; }
+.lg-draft b { color: var(--amber); }
+.lg-read { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 56px; padding-block: 48px 96px; align-items: start; }
+.lg-toc { position: sticky; top: 24px; display: grid; gap: 8px; font-size: 14.5px; }
+.lg-toc a { color: var(--soft); text-decoration: none; }
+.lg-toc a:hover { color: var(--blue); }
+.lg-doc { display: grid; gap: 40px; min-width: 0; max-width: 68ch; }
+.lg-doc section { display: grid; gap: 12px; scroll-margin-top: 24px; }
+.lg-doc h2 { font-size: clamp(23px, 2.6vw, 28px); font-weight: 650; }
+.lg-doc h3 { font-size: 18px; margin-top: 6px; }
+.lg-doc p { margin: 0; }
+.lg-doc a { color: var(--blue); }
+.lg-doc ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.lg-doc li::marker { color: var(--soft); }
+.lg-box { background: var(--card); border-radius: 20px; box-shadow: var(--shadow); padding: 18px 20px; display: grid; gap: 8px; }
+.todo { background: var(--amber-soft); border-radius: 6px; padding: 0 5px; font-weight: 600; }
+.lg-draft .todo { background: transparent; text-decoration: underline dotted; }
+.lg-table { overflow-x: auto; border-radius: 20px; background: var(--card); box-shadow: var(--shadow); }
+.lg-table table { width: 100%; min-width: 520px; font-size: 15px; }
+.lg-table th, .lg-table td { width: auto; padding: 12px 16px; font-size: 15px; }
+.lg-table thead th { font-size: 13.5px; color: var(--soft); font-weight: 600; background: var(--side); }
+.lg-table tbody tr:last-child td { border-bottom: 0; }
+@media (max-width: 860px) { .lg-read { grid-template-columns: minmax(0, 1fr); gap: 24px; } .lg-toc { position: static; display: flex; flex-wrap: wrap; gap: 8px; } .lg-toc a { padding: 6px 12px; border-radius: 999px; background: var(--card); box-shadow: var(--shadow); } }
+html.legal-on .hero { display: none; }
+@media (max-width: 440px) { .nav .btn { display: none; } }
+</style>
+
+
+<header class="top">
+  <div class="wrap">
+    <nav class="nav" aria-label="Menu">
+      <span class="logo" role="img" aria-label="Legatus"><svg aria-hidden="true"><use href="#lg"/></svg><span aria-hidden="true">LEG<span class="lam">Λ</span>TUS</span></span>
+      <span class="sp"></span>
+      <a href="#cosa-fa">Cosa fa</a>
+      <a href="#squadra">Squadra</a>
+      <a href="#prezzi">Prezzi</a>
+      <a href="#contatti">Contatti</a>
+      <span class="lang" role="group" aria-label="Lingua"><button type="button" data-lang="it" aria-pressed="true">IT</button><button type="button" data-lang="en" aria-pressed="false">EN</button></span>
+      <a class="btn" href="#contatti">Prenota una demo</a>
+    </nav>
+    <div class="hero">
+      <h1><span>Legge. </span><span>Prepara. </span><span class="third">Aspetta il tuo sì.</span></h1>
+      <div class="under">
+        <p>Legatus lavora sulla posta dell'ufficio: email, PEC, ordini in PDF. Prepara risposte, conferme e fatture. Non invia niente senza una persona.</p>
+        <div class="acts"><a class="btn" href="#contatti">Prenota una demo</a><a class="lnk" href="#cosa-fa">Cosa fa in un'ora</a></div>
+      </div>
+      <div class="stage">
+        <div class="demo">
+          <div class="demo-bar">
+            <div class="demo-tabs" role="tablist" aria-label="Pagine del programma">
+              <button type="button" role="tab" data-page="oggi" aria-selected="true">Oggi</button>
+              <button type="button" role="tab" data-page="approvare" aria-selected="false">Da approvare</button>
+              <button type="button" role="tab" data-page="posta" aria-selected="false">Posta</button>
+              <button type="button" role="tab" data-page="clienti" aria-selected="false">Clienti</button>
+              <button type="button" role="tab" data-page="bilancio" aria-selected="false">Bilancio</button>
+              <button type="button" role="tab" data-page="team" aria-selected="false">Team</button>
+              <span class="demo-ink" aria-hidden="true"></span>
+            </div>
+            <div class="demo-themes" role="radiogroup" aria-label="Tema del programma">
+              <button type="button" role="radio" data-theme-pick="chiaro" aria-checked="true"><i class="sw sw-chiaro" aria-hidden="true"></i>Chiaro</button>
+              <button type="button" role="radio" data-theme-pick="scuro" aria-checked="false"><i class="sw sw-scuro" aria-hidden="true"></i>Scuro</button>
+            </div>
+          </div>
+          <div class="window" id="demo-window">
+            <div class="shots" id="demo-shots"><img class="shot" src="img/oggi-chiaro.webp" width="1536" height="864" alt="La pagina Oggi di Legatus: cosa conta stamattina, le email da leggere subito, gli ordini da controllare e cosa aspetta il tuo sì"></div>
+            <div class="hot" id="demo-hot" aria-hidden="true">
+              <button type="button" tabindex="-1" data-page="oggi" style="top:10.42%"></button>
+              <button type="button" tabindex="-1" data-page="approvare" style="top:15.39%"></button>
+              <button type="button" tabindex="-1" data-page="posta" style="top:20.37%"></button>
+              <button type="button" tabindex="-1" data-page="clienti" style="top:25.35%"></button>
+              <button type="button" tabindex="-1" data-page="bilancio" style="top:30.32%"></button>
+              <button type="button" tabindex="-1" data-page="team" style="top:35.30%"></button>
+            </div>
+            <span class="demo-hint" id="demo-hint" aria-hidden="true">Clicca il menu</span>
+          </div>
+          <p class="demo-caption" id="demo-caption" aria-live="polite">Oggi: quello che conta stamattina, già messo in ordine.</p>
+        </div>
+        <div class="note-chip a" aria-hidden="true"><b>Ordine letto: 2 righe</b><span>08:12 · Leone Moda</span></div>
+        <div class="note-chip b" aria-hidden="true"><b>Aspetta il tuo sì</b><span>Villa Interni · 3.502,70 €</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="inizio">
+<section class="log" id="cosa-fa">
+  <div class="wrap split">
+    <div>
+      <h2>Lunedì, 8:12.</h2>
+      <p class="lead">Quello che Legatus ha già fatto prima che tu finisca il caffè.</p>
+    </div>
+    <ol class="rows">
+      <li><time>08:12</time><span>Letto l'ordine di Leone Moda: 20 metri di Velluto 55, codici del loro listino abbinati ai vostri</span><code>2 righe</code></li>
+      <li><time>08:31</time><span>Trovata una PEC dell'Agenzia delle Entrate, con la data entro cui rispondere</span><code>60 giorni</code></li>
+      <li><time>08:47</time><span>Preparata la risposta a Villa Interni con la conferma d'ordine in PDF</span><code>3.502,70 €</code></li>
+      <li><time>08:55</time><span>Fermata un'email che chiede di pagare su un IBAN nuovo</span><code class="warn">sospetta</code></li>
+    </ol>
+  </div>
+</section>
+
+<section class="spec">
+  <div class="wrap split">
+    <div>
+      <h2>I fatti.</h2>
+      <p class="lead">Una riga per cosa.</p>
+    </div>
+    <div style="overflow-x:auto">
+      <table>
+        <tr><th>Legge</th><td>Email, PEC, ordini in PDF, fatture elettroniche, fogli Excel e CSV</td></tr>
+        <tr><th>Prepara</th><td>Risposte, conferme d'ordine, bolle, fatture, solleciti</td></tr>
+        <tr><th>Invia</th><td>Solo dopo il sì di una persona, con l'anteprima davanti</td></tr>
+        <tr><th>Posta</th><td>Gmail, Outlook e Microsoft 365, posta aziendale, PEC</td></tr>
+        <tr><th>Gestionale</th><td>Legge Mexal e Odoo, solo in lettura; gli altri li colleghiamo noi</td></tr>
+        <tr><th>Dati</th><td>Sul vostro computer; quello che condividete con i colleghi resta nell'Unione europea</td></tr>
+        <tr><th>Windows</th><td>Si installa in un minuto e si aggiorna da solo</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+
+<section class="team" id="squadra">
+  <div class="wrap split">
+    <div>
+      <h2>Inviti. Entrano. Fatto.</h2>
+      <p class="lead">Lo imposta chi amministra, una volta.</p>
+    </div>
+    <div class="lines">
+      <p>Il titolare invita i colleghi.<small>Per ognuno sceglie ufficio, ruolo e piano, una volta sola.</small></p>
+      <p>Il collega apre l'email e preme «Entra».<small>Trova Legatus già pronto. Collega solo la sua posta.</small></p>
+      <p>Chi se ne va, esce in tre passi.<small>Il suo lavoro aperto passa a un collega. Per 30 giorni si può tornare indietro.</small></p>
+    </div>
+  </div>
+</section>
+
+<section class="price" id="prezzi">
+  <div class="wrap split">
+    <div>
+      <h2>Un piano. Per persona.</h2>
+      <p class="lead">Tutto Legatus, per ognuno che lo usa.</p>
+    </div>
+    <div>
+      <div class="plans one">
+        <div class="plan">
+          <h3>Legatus</h3>
+          <p class="eur">59 € <small>a persona al mese, più IVA</small></p>
+          <ul><li>Posta, PEC e Da approvare</li><li>Ordini, risposte e conferme in PDF</li><li>Clienti, attività, documenti e squadra</li><li>Il vostro gestionale letto, mai toccato</li></ul>
+        </div>
+      </div>
+      <p class="trial"><b>Un ufficio di 5 persone: 295 € al mese</b>, più IVA. 14 giorni di prova per tutta l'azienda; poi un solo abbonamento, una sola data di pagamento. Attivazione 200 € una volta sola, seguita da noi. Pagando l'anno, due mesi gratis.</p>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="domande">
+  <div class="wrap">
+    <dl>
+      <div><dt>Invia qualcosa da solo?</dt><dd>No. Ogni email, conferma o fattura aspetta il sì di una persona, con l'anteprima davanti.</dd></div>
+      <div><dt>Devo cambiare gestionale?</dt><dd>No. Legatus lavora accanto a quello che usate: legge clienti, scadenze e giacenze, così risponde con i numeri giusti. Mexal e Odoo li collega l'amministratore in un minuto; per gli altri lo facciamo noi.</dd></div>
+      <div><dt>Scrive nel nostro gestionale?</dt><dd>No. Lo legge soltanto. Ordini, fatture e registrazioni restano nelle vostre mani.</dd></div>
+      <div><dt>Funziona con la nostra posta?</dt><dd>Gmail, Outlook e Microsoft 365, la posta aziendale e la PEC, anche più caselle insieme.</dd></div>
+      <div><dt>Chi legge la nostra posta?</dt><dd>Legatus, solo per preparare il lavoro. Nessuno di noi la legge. Il dettaglio è nell'<a class="lnk" href="#privacy">informativa privacy</a>.</dd></div>
+      <div><dt>Su quali computer?</dt><dd>Windows 10 e 11. Si installa in un minuto e si aggiorna da solo all'apertura.</dd></div>
+      <div data-en-only><dt>Is the app in English?</dt><dd>Not yet: today the Legatus app is in Italian only. The screenshots show the real program.</dd></div>
+    </dl>
+  </div>
+</section>
+
+
+<section class="contact" id="contatti">
+  <div class="wrap split">
+    <div>
+      <h2>Vediamolo sul tuo ufficio.</h2>
+      <p class="lead">Mezz'ora online, sui casi veri della tua posta. Nessun impegno.</p>
+      <div class="people">
+        <div class="person">
+          <span class="av" aria-hidden="true">A</span>
+          <div><b>Alessandro</b><span class="num mono">366 314 2858</span></div>
+          <div class="pacts">
+            <a class="pact" href="tel:+393663142858" aria-label="Chiama Alessandro" title="Chiama"><svg class="i"><use href="#i-phone"/></svg></a>
+            <a class="pact wa" href="https://wa.me/393663142858" target="_blank" rel="noopener" aria-label="Scrivi ad Alessandro su WhatsApp"><svg class="i"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
+            <button class="pact" type="button" data-copy="366 314 2858" aria-label="Copia il numero di Alessandro" title="Copia il numero"><svg class="i"><use href="#i-copy"/></svg></button>
+          </div>
+          <span class="copied" aria-live="polite"></span>
+        </div>
+        <div class="person">
+          <span class="av" aria-hidden="true">E</span>
+          <div><b>Edoardo</b><span class="num mono">346 746 5990</span></div>
+          <div class="pacts">
+            <a class="pact" href="tel:+393467465990" aria-label="Chiama Edoardo" title="Chiama"><svg class="i"><use href="#i-phone"/></svg></a>
+            <a class="pact wa" href="https://wa.me/393467465990" target="_blank" rel="noopener" aria-label="Scrivi a Edoardo su WhatsApp"><svg class="i"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
+            <button class="pact" type="button" data-copy="346 746 5990" aria-label="Copia il numero di Edoardo" title="Copia il numero"><svg class="i"><use href="#i-copy"/></svg></button>
+          </div>
+          <span class="copied" aria-live="polite"></span>
+        </div>
+      </div>
+    </div>
+    <div class="formcard" id="formcard">
+      <h3>Prenota la tua demo</h3>
+      <form id="access" novalidate>
+        <div class="fields">
+          <div class="field"><label for="f-name">Nome e cognome</label><input id="f-name" autocomplete="name" required></div>
+          <div class="field"><label for="f-company">Azienda</label><input id="f-company" autocomplete="organization" required></div>
+          <div class="field"><label for="f-email">Email di lavoro</label><input id="f-email" type="email" autocomplete="email" required></div>
+          <div class="field"><label for="f-phone">Telefono <span class="opt">(facoltativo)</span></label><input id="f-phone" type="tel" autocomplete="tel"></div>
+          <div class="field"><label for="f-size">Persone in ufficio</label><select id="f-size"><option>Da 2 a 5</option><option selected>Da 6 a 15</option><option>Da 16 a 40</option><option>Oltre 40</option></select></div>
+          <div class="field"><label for="f-erp">Gestionale di oggi</label><select id="f-erp"><option>Mexal</option><option>TeamSystem</option><option>Zucchetti</option><option>Fatture in Cloud</option><option>Danea Easyfatt</option><option>Odoo</option><option>Un altro</option><option>Nessuno, fogli Excel</option></select></div>
+        </div>
+        <div class="slots" role="group" aria-labelledby="slot-label">
+          <span class="lbl2" id="slot-label">Quando? <span class="opt">(30 minuti, online)</span></span>
+          <div class="chiprow" id="day-chips"></div>
+          <div class="chiprow" id="time-chips"></div>
+          <p class="slotnote" id="slot-note">Nessun orario scelto: ti proponiamo noi una data.</p>
+        </div>
+        <div class="field"><label for="f-msg">Messaggio <span class="opt">(facoltativo)</span></label><textarea id="f-msg" placeholder="Di cosa si occupa il tuo ufficio, in due righe."></textarea></div>
+        <label class="consent" for="f-privacy"><input type="checkbox" id="f-privacy">Ho letto l'<a href="#privacy">informativa privacy</a> e acconsento a essere ricontattato.</label>
+        <div class="form-foot"><button class="btn" type="submit">Prenota una demo</button><p id="form-status" role="status">Trattiamo i tuoi dati solo per ricontattarti.</p></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="wrap foot"><span>© 2026 Legatus · Prezzi IVA esclusa</span><a href="#privacy">Informativa privacy</a><a href="#cookie">Cookie policy</a><a href="#termini">Termini di servizio</a><a href="#dpa">Trattamento dei dati</a><span>legatus.assistenza@outlook.it</span></footer>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="lg" viewBox="0 0 100 100">
+      <path style="fill:var(--logo-ink)" d="M33.7 7.9 L17.3 20.8 L17.3 80.6 Q17.3 92 28.6 92 L57 92 L69.2 79.1 L37.2 79.1 Q33.7 79.1 33.7 75.6 Z"/>
+      <path style="fill:var(--logo-blue)" d="M57.5 43.2 L82.7 43.2 L82.7 65.3 L72.1 76 L72.1 54.5 L46.5 54.5 Z"/>
+    </symbol>
+    <symbol id="i-tick" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 21.5s7.5-3.6 7.5-9.5V5.5L12 2.8 4.5 5.5V12c0 5.9 7.5 9.5 7.5 9.5z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2.5h7.5A2.5 2.5 0 0 1 21 10v7.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 8v5"/><circle cx="12" cy="16.5" r=".8" fill="currentColor"/><path d="M10.3 3.9 2.6 17.5A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h3.5l1.8 4.4-2.3 1.4a11 11 0 0 0 6.2 6.2l1.4-2.3L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5 5 16.1A8.4 8.4 0 1 1 20.5 11.6z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+  </defs>
+</svg>
+<div class="legal" id="privacy" aria-labelledby="lg-title">
+  <div class="lg-hero"><div class="wrap">
+    <a class="lg-back lg-ret" href="#inizio"><svg class="i"><use href="#i-arrow"/></svg>Torna al sito</a>
+    <nav class="lg-pages" aria-label="Note legali"><a href="#privacy" aria-current="page">Privacy e policy</a><a href="#termini">Condizioni di servizio</a><a href="#dpa">Trattamento dei dati</a></nav>
+    <span class="lg-over">Note legali · aggiornata il 9 novembre 2026</span>
+    <h1 id="lg-title">Privacy e policy</h1>
+    <p class="lg-lead">Come Legatus tratta i dati: quelli di chi visita il sito e quelli delle aziende che usano il programma. Scritta per essere letta, non per nascondere qualcosa.</p>
+    <p class="lg-draft"><b>Bozza in revisione.</b> Le parti <span class="todo">evidenziate</span> si completano con i dati della società.</p>
+  </div></div>
+  <div class="wrap lg-read">
+    <nav class="lg-toc" aria-label="Indice della pagina privacy">
+      <a href="#pv-chi">Chi tratta i dati</a><a href="#pv-sito">Il sito</a><a href="#pv-programma">Il programma</a><a href="#pv-ia">Intelligenza artificiale</a><a href="#pv-google">Posta Google</a><a href="#pv-squadra">Lavoro di squadra</a><a href="#pv-fornitori">Fornitori</a><a href="#pv-tempi">Per quanto tempo</a><a href="#pv-diritti">I tuoi diritti</a><a href="#pv-sicurezza">Sicurezza</a><a href="#pv-cookie">Cookie</a><a href="#pv-termini">Termini in breve</a><a href="#pv-contatti">Contatti</a>
+    </nav>
+    <div class="lg-doc">
+      <section id="pv-chi">
+        <h2>Chi tratta i dati</h2>
+        <p>Legatus è un prodotto di <span class="todo">[Ragione sociale]</span>, con sede in <span class="todo">[indirizzo]</span>, partita IVA <span class="todo">[da inserire]</span>.</p>
+        <p>I ruoli sono due, secondo il regolamento europeo sulla protezione dei dati (GDPR):</p>
+        <ul>
+          <li><b>Per il sito e per i contatti commerciali</b> siamo titolari del trattamento: decidiamo noi come usare i dati che ci lasci.</li>
+          <li><b>Per ciò che passa nel programma</b> (email, ordini, clienti dell'azienda che lo usa) il titolare è l'azienda cliente. Noi siamo responsabili del trattamento solo per le parti che transitano dai nostri servizi, come stabilito nell'<a href="#dpa">accordo sul trattamento dei dati</a>.</li>
+        </ul>
+      </section>
+      <section id="pv-sito">
+        <h2>Il sito</h2>
+        <p>Il sito non richiede registrazione. Raccogliamo dati solo quando ce li dai tu, chiedendo una dimostrazione o scrivendoci.</p>
+        <div class="lg-table"><table>
+          <thead><tr><th>Dato</th><th>Perché</th><th>Base giuridica</th></tr></thead>
+          <tbody>
+            <tr><td>Nome, azienda, email, telefono, gestionale, messaggio</td><td>Risponderti e organizzare la dimostrazione</td><td>Misure precontrattuali su tua richiesta</td></tr>
+            <tr><td>Giorno e ora scelti per la chiamata</td><td>Fissare l'appuntamento</td><td>Misure precontrattuali su tua richiesta</td></tr>
+            <tr><td>Dati tecnici di navigazione (indirizzo IP, tipo di browser)</td><td>Far funzionare il sito e proteggerlo</td><td>Legittimo interesse</td></tr>
+          </tbody>
+        </table></div>
+        <p>Non usiamo questi dati per pubblicità e non li cediamo. Ti ricontattiamo solo per la richiesta che hai fatto.</p>
+      </section>
+      <section id="pv-programma">
+        <h2>Il programma</h2>
+        <p>Legatus è un programma che si installa sul computer. Lavora sulla posta e sui documenti dell'azienda per preparare risposte, ordini, fatture e promemoria.</p>
+        <h3>Dove stanno i dati</h3>
+        <ul>
+          <li>Email, allegati e documenti restano <b>sul computer</b> dove Legatus è installato.</li>
+          <li>Ciò che la squadra lavora insieme (ordini, clienti, scadenze, magazzino, assegnazioni) passa dal servizio di squadra descritto più sotto.</li>
+          <li>Le password e le chiavi di accesso sono custodite nel deposito protetto del sistema operativo, non in file leggibili.</li>
+          <li>La copia di sicurezza la crea e la conserva l'azienda, dove decide lei.</li>
+        </ul>
+        <h3>Cosa non fa</h3>
+        <ul>
+          <li>Non invia email, non emette fatture e non scrive sul gestionale senza la conferma di una persona.</li>
+          <li>Non legge caselle diverse da quelle che l'azienda collega.</li>
+          <li>Non usa i dati dell'azienda per altri clienti.</li>
+        </ul>
+        <h3>Registro delle azioni</h3>
+        <p>Ogni azione preparata, confermata o annullata resta in un registro consultabile dall'amministratore. Serve all'azienda per sapere chi ha fatto cosa.</p>
+        <div class="lg-box"><b>Per chi ha dipendenti.</b><p>Il registro riguarda il lavoro svolto con Legatus. L'azienda che lo usa informa i propri lavoratori, come per ogni strumento di lavoro, nel rispetto dello Statuto dei lavoratori.</p></div>
+      </section>
+      <section id="pv-ia">
+        <h2>Intelligenza artificiale</h2>
+        <p>Per riassumere un'email, capire cosa chiede o preparare una bozza, Legatus può inviare il testo di quell'email a un servizio di intelligenza artificiale.</p>
+        <ul>
+          <li><b>Cosa viene inviato:</b> il testo necessario alla singola richiesta. Non l'intero archivio.</li>
+          <li><b>Cosa torna:</b> una proposta. La decisione resta alla persona, che legge, corregge e conferma.</li>
+          <li><b>Chi lo fa:</b> per prima cosa modelli che girano su Cloudflare (Workers AI); come ultima riserva Groq, negli Stati Uniti.</li>
+          <li><b>Si può limitare:</b> parte del lavoro può essere fatta da un modello che gira sul computer dell'azienda.</li>
+          <li><b>Il registro delle chiamate</b> annota quando e per quale compito, mai il contenuto delle email.</li>
+        </ul>
+        <p>Uso dei testi per addestrare modelli da parte del fornitore: <span class="todo">[da confermare con il contratto del fornitore]</span>.</p>
+      </section>
+      <section id="pv-google">
+        <h2>Posta Google</h2>
+        <p>Se l'azienda collega una casella Gmail o Google Workspace, Legatus accede alla posta con l'autorizzazione concessa dall'utente nella pagina di Google. L'autorizzazione si revoca in ogni momento dalle impostazioni dell'account Google o dal programma.</p>
+        <p>L'uso delle informazioni ricevute dalle API di Google rispetta la <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>, compresi i requisiti di uso limitato. In particolare, i dati della posta:</p>
+        <ul>
+          <li>servono solo a offrire le funzioni di Legatus visibili all'utente;</li>
+          <li>non vengono ceduti a terzi, se non per fornire quelle funzioni, per obbligo di legge o in caso di operazioni societarie;</li>
+          <li>non vengono usati per pubblicità;</li>
+          <li>non vengono letti da persone, salvo consenso dell'utente, ragioni di sicurezza o obblighi di legge.</li>
+        </ul>
+      </section>
+      <section id="pv-squadra">
+        <h2>Lavoro di squadra</h2>
+        <p>Quando più persone usano Legatus insieme, un servizio in rete tiene allineato il lavoro comune: ordini, clienti, scadenze, magazzino, chi si sta occupando di cosa e le impostazioni dell'azienda. Ognuno riceve solo le aree che ha il permesso di vedere.</p>
+        <p>Dove si trovano i dati: il servizio gira su Cloudflare, con i dati del lavoro di squadra tenuti nell'Unione europea.</p>
+      </section>
+      <section id="pv-fornitori">
+        <h2>Fornitori</h2>
+        <p>Per far funzionare Legatus ci appoggiamo a poche categorie di fornitori, ognuno vincolato da contratto:</p>
+        <ul>
+          <li>servizio di rete per il lavoro di squadra e gli aggiornamenti;</li>
+          <li>servizio di intelligenza artificiale;</li>
+          <li>intermediario per l'invio delle fatture al Sistema di Interscambio, solo se l'azienda lo attiva;</li>
+          <li>fornitore della posta scelto dall'azienda (per esempio Google o Microsoft), con cui l'azienda ha già un proprio rapporto.</li>
+        </ul>
+        <p>L'elenco nominativo, con sede e garanzie per eventuali trasferimenti fuori dall'Unione europea, è nell'<a href="#dpa-sub">accordo sul trattamento dei dati</a>.</p>
+      </section>
+      <section id="pv-tempi">
+        <h2>Per quanto tempo</h2>
+        <ul>
+          <li><b>Richieste dal sito:</b> fino a 24 mesi dall'ultimo contatto, poi le cancelliamo.</li>
+          <li><b>Dati nel programma:</b> li conserva l'azienda sul proprio computer, per il tempo che decide.</li>
+          <li><b>Dati del lavoro di squadra:</b> finché lo spazio di squadra è attivo; alla chiusura vengono cancellati entro <span class="todo">[giorni da definire]</span>.</li>
+          <li><b>Documenti contabili del rapporto con noi</b> (fatture): dieci anni, come vuole la legge.</li>
+        </ul>
+      </section>
+      <section id="pv-diritti">
+        <h2>I tuoi diritti</h2>
+        <p>Puoi chiederci in ogni momento di sapere quali dati abbiamo su di te, correggerli, cancellarli, limitarne l'uso, riceverli in un formato leggibile o opporti al trattamento. Rispondiamo entro un mese.</p>
+        <p>Se i tuoi dati sono nel programma di un'azienda che usa Legatus, la richiesta va rivolta a quell'azienda: la aiutiamo noi a rispondere.</p>
+        <p>Se ritieni che qualcosa non vada, puoi rivolgerti al <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">Garante per la protezione dei dati personali</a>.</p>
+      </section>
+      <section id="pv-sicurezza">
+        <h2>Sicurezza</h2>
+        <ul>
+          <li>Collegamenti cifrati verso posta e servizi in rete.</li>
+          <li>Chiavi e password nel deposito protetto del sistema, mai nei file di configurazione o nei registri.</li>
+          <li>Conferma umana obbligatoria prima di ogni invio.</li>
+          <li>Permessi per area: l'amministratore decide chi vede, chi lavora e chi conferma.</li>
+        </ul>
+        <p>In caso di violazione dei dati che riguardi i nostri servizi, avvisiamo l'azienda cliente senza ritardo, perché possa adempiere ai suoi obblighi entro 72 ore.</p>
+      </section>
+      <section id="pv-cookie">
+        <h2>Cookie</h2>
+        <p>Il sito non installa cookie e non usa strumenti di profilazione né pubblicitari. Usa i caratteri già presenti sul computer di chi visita: nessun servizio di caratteri riceve il suo indirizzo IP. <span class="todo">[Se si aggiungono statistiche di visita, questa sezione va aggiornata e serve il consenso.]</span></p>
+      </section>
+      <section id="pv-termini">
+        <h2>Termini in breve</h2>
+        <p>Il principio è uno: Legatus prepara, la persona decide. Tutti i dettagli sono nelle <a href="#termini">condizioni di servizio</a>.</p>
+        <ul>
+          <li>Le proposte di Legatus, comprese quelle dell'intelligenza artificiale, vanno lette prima di confermarle. Chi conferma risponde di ciò che invia.</li>
+          <li>I documenti fiscali restano di competenza dell'azienda e del suo commercialista.</li>
+          <li>I prezzi sono quelli pubblicati sul sito al momento dell'acquisto, IVA esclusa.</li>
+        </ul>
+      </section>
+      <section id="pv-contatti">
+        <h2>Contatti</h2>
+        <div class="lg-box">
+          <p>Per qualsiasi domanda su questa pagina o per esercitare i tuoi diritti:</p>
+          <p><b>Email:</b> <span class="todo">[indirizzo da inserire]</span></p>
+          <p><b>Telefono:</b> Alessandro 366 314 2858 · Edoardo 346 746 5990</p>
+        </div>
+        <p>Se cambiamo questa pagina in modo rilevante lo scriviamo qui in alto, con la data.</p>
+        <p><a class="btn small lg-ret" href="#inizio">Torna al sito</a></p>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- CONDIZIONI DI SERVIZIO (si apre con #termini e #tc-...) -->
+<div class="legal" id="termini" aria-labelledby="tc-title">
+  <div class="lg-hero"><div class="wrap">
+    <a class="lg-back lg-ret" href="#inizio"><svg class="i"><use href="#i-arrow"/></svg>Torna al sito</a>
+    <nav class="lg-pages" aria-label="Note legali"><a href="#privacy">Privacy e policy</a><a href="#termini" aria-current="page">Condizioni di servizio</a><a href="#dpa">Trattamento dei dati</a></nav>
+    <span class="lg-over">Note legali · aggiornata il 9 novembre 2026</span>
+    <h1 id="tc-title">Condizioni di servizio</h1>
+    <p class="lg-lead">Le regole tra Legatus e l'azienda che lo usa. Valgono dal primo giorno di prova.</p>
+    <p class="lg-draft"><b>Bozza in revisione.</b> Le parti <span class="todo">evidenziate</span> si completano con i dati della società.</p>
+  </div></div>
+  <div class="wrap lg-read">
+    <nav class="lg-toc" aria-label="Indice delle condizioni di servizio">
+      <a href="#tc-oggetto">Oggetto</a><a href="#tc-prova">Prova e attivazione</a><a href="#tc-prezzi">Piani e prezzi</a><a href="#tc-pagamento">Fatture e pagamento</a><a href="#tc-durata">Durata e disdetta</a><a href="#tc-aggiornamenti">Aggiornamenti</a><a href="#tc-cliente">Cosa spetta al cliente</a><a href="#tc-assistenza">Servizio e assistenza</a><a href="#tc-responsabilita">Responsabilità</a><a href="#tc-proprieta">Proprietà del programma</a><a href="#tc-dati">I dati del cliente</a><a href="#tc-fine">Fine del rapporto</a><a href="#tc-modifiche">Modifiche</a><a href="#tc-legge">Legge e foro</a><a href="#tc-contatti">Contatti</a>
+    </nav>
+    <div class="lg-doc">
+      <section id="tc-oggetto">
+        <h2>Oggetto</h2>
+        <p>Queste condizioni regolano l'uso di Legatus tra <span class="todo">[Ragione sociale]</span> (noi) e l'azienda che lo attiva (il cliente). Legatus è offerto solo a imprese e professionisti, non a consumatori.</p>
+        <p>Legatus comprende due parti:</p>
+        <ul>
+          <li><b>Il programma per Windows,</b> che si installa sui computer del cliente e lavora sulla sua posta e sui suoi documenti.</li>
+          <li><b>Il servizio di squadra,</b> in rete, che tiene allineato il lavoro comune delle persone del cliente e distribuisce gli aggiornamenti.</li>
+        </ul>
+        <p>Legatus prepara il lavoro: risposte, ordini, documenti, fatture e promemoria. Le decisioni restano alle persone del cliente.</p>
+      </section>
+      <section id="tc-prova">
+        <h2>Prova e attivazione</h2>
+        <ul>
+          <li>La prova dura 14 giorni per tutta l'azienda, dal primo avvio di Legatus nell'azienda, con tutto Legatus: chi entra dopo usa i giorni che restano. Non obbliga a continuare e non richiede pagamenti.</li>
+          <li>Se alla fine della prova il cliente non sceglie un piano, Legatus passa in sola lettura: i dati restano consultabili, ma non si preparano né si confermano nuove azioni.</li>
+          <li>L'attivazione comprende il collegamento della posta, il passaggio dei dati dal vecchio programma e la preparazione di Legatus per il lavoro di ognuno. La seguiamo noi.</li>
+        </ul>
+        <p>Quando si fattura l'attivazione: <span class="todo">[da definire]</span>.</p>
+      </section>
+      <section id="tc-prezzi">
+        <h2>Piani e prezzi</h2>
+        <div class="lg-table"><table>
+          <thead><tr><th>Piano</th><th>Cosa comprende</th><th>Prezzo</th></tr></thead>
+          <tbody>
+            <tr><td>Legatus</td><td>Posta, PEC, ordini, documenti, clienti, squadra e lettura del gestionale</td><td>59 € a persona al mese</td></tr>
+            <tr><td>Attivazione</td><td>Posta collegata, dati portati dal vecchio programma, Legatus preparato per ognuno</td><td>200 € una volta sola</td></tr>
+          </tbody>
+        </table></div>
+        <ul>
+          <li>Tutti i prezzi sono IVA esclusa.</li>
+          <li>Si paga per ogni persona che usa Legatus, cioè che ha un accesso attivo nello spazio dell'azienda.</li>
+          <li>Con il pagamento annuale si pagano 10 mesi su 12: due mesi sono gratis.</li>
+        </ul>
+        <p>Le persone aggiunte si pagano dal mese in cui iniziano a usare Legatus.</p>
+        <p>I prezzi possono cambiare solo dal rinnovo, con un avviso di <span class="todo">[30]</span> giorni di anticipo. Per il periodo già pagato restano quelli concordati.</p>
+      </section>
+      <section id="tc-pagamento">
+        <h2>Fatture e pagamento</h2>
+        <ul>
+          <li>Emettiamo fattura elettronica all'inizio di ogni periodo: ogni mese o ogni anno, secondo il piano scelto.</li>
+          <li>Il cliente paga con bonifico. Non serve nessuna carta e non passiamo da piattaforme di pagamento.</li>
+          <li>Il piano si rinnova da solo per un periodo uguale, salvo disdetta.</li>
+        </ul>
+        <p>Il bonifico va fatto entro <span class="todo">[30]</span> giorni dalla data della fattura.</p>
+        <div class="lg-box"><b>Se un pagamento non arriva.</b>
+          <p>Dopo <span class="todo">[15]</span> giorni dalla scadenza mandiamo un avviso scritto. Se il pagamento non arriva entro altri <span class="todo">[15]</span> giorni, Legatus passa in sola lettura: i dati restano visibili ed esportabili, ma non si preparano nuove azioni.</p>
+          <p>Per il solo ritardo i dati non vengono mai cancellati. Appena il pagamento arriva, tutto riprende come prima.</p>
+        </div>
+      </section>
+      <section id="tc-durata">
+        <h2>Durata e disdetta</h2>
+        <ul>
+          <li>Il rapporto inizia quando il cliente sceglie un piano e dura un mese o un anno, secondo il piano. Alla fine si rinnova da solo per un periodo uguale.</li>
+          <li>Il cliente può dare disdetta per PEC o per email, con <span class="todo">[30]</span> giorni di preavviso. Vale dalla fine del periodo già pagato, che non si rimborsa.</li>
+          <li>Possiamo recedere anche noi, con un preavviso di <span class="todo">[giorni da definire]</span>. In questo caso restituiamo la parte già pagata e non usata.</li>
+          <li>Possiamo sospendere subito il servizio in caso di uso illecito o di violazione grave di queste condizioni, avvisando il cliente.</li>
+        </ul>
+      </section>
+      <section id="tc-aggiornamenti">
+        <h2>Aggiornamenti</h2>
+        <ul>
+          <li>Il programma si aggiorna da solo: gli aggiornamenti arrivano dal servizio di squadra e si installano all'apertura.</li>
+          <li>Gli aggiornamenti correggono errori, migliorano la sicurezza e aggiungono funzioni. Non tolgono senza preavviso le funzioni essenziali del piano pagato.</li>
+          <li>Per lavorare in sicurezza serve la versione più recente. Sulle versioni vecchie non garantiamo l'assistenza.</li>
+        </ul>
+      </section>
+      <section id="tc-cliente">
+        <h2>Cosa spetta al cliente</h2>
+        <div class="lg-box"><b>La conferma di una persona.</b><p>Ogni invio di email, fattura o documento e ogni scrittura sul gestionale parte solo dopo la conferma di una persona. È una regola del programma e non si disattiva.</p></div>
+        <ul>
+          <li>Le proposte di Legatus, comprese quelle dell'intelligenza artificiale, vanno lette prima di confermarle. Chi conferma risponde di ciò che invia.</li>
+          <li>Fatture, registrazioni, dichiarazioni e ogni altro dato fiscale vanno fatti controllare dal proprio consulente. Legatus li prepara, ma non sostituisce la consulenza fiscale.</li>
+          <li>Il cliente collega solo caselle e dati che ha il diritto di usare, e informa i propri dipendenti sull'uso di Legatus come strumento di lavoro.</li>
+          <li>Il cliente custodisce gli accessi, decide i permessi delle persone e ci avvisa subito se nota accessi sospetti.</li>
+          <li>Il cliente non usa Legatus per comunicazioni illecite o pubblicità non richiesta.</li>
+          <li>Il cliente mette a disposizione computer con Windows e una connessione a internet, e conserva le copie di sicurezza dei dati che restano sui suoi computer.</li>
+        </ul>
+      </section>
+      <section id="tc-assistenza">
+        <h2>Servizio e assistenza</h2>
+        <ul>
+          <li>Teniamo attivo il servizio di squadra al meglio delle nostre possibilità. Possono esserci interruzioni per manutenzione, aggiornamenti o problemi dei fornitori di rete. Le manutenzioni programmate le annunciamo quando possibile.</li>
+          <li>Non possiamo garantire che il servizio sia sempre privo di interruzioni o di errori. Quando qualcosa non va, lo sistemiamo il prima possibile.</li>
+          <li>L'assistenza risponde per email e per telefono. Rispondiamo entro un giorno lavorativo.</li>
+        </ul>
+        <p>Orari dell'assistenza: <span class="todo">[da definire]</span>.</p>
+      </section>
+      <section id="tc-responsabilita">
+        <h2>Responsabilità</h2>
+        <ul>
+          <li>Rispondiamo sempre dei danni causati da nostro dolo o colpa grave.</li>
+          <li>Negli altri casi la nostra responsabilità complessiva è limitata a quanto il cliente ci ha pagato nei 12 mesi prima del fatto.</li>
+          <li>Non rispondiamo di danni indiretti, come mancati guadagni o occasioni perse, salvo dolo o colpa grave.</li>
+          <li>Non rispondiamo di ciò che il cliente conferma e invia, di dati errati inseriti dal cliente, né di interruzioni dovute a fornitori di rete, di posta o di energia fuori dal nostro controllo.</li>
+          <li>Restano fermi i limiti che la legge non permette di escludere.</li>
+        </ul>
+      </section>
+      <section id="tc-proprieta">
+        <h2>Proprietà del programma</h2>
+        <ul>
+          <li>Il programma, il servizio di squadra e il marchio Legatus appartengono a <span class="todo">[Ragione sociale]</span>.</li>
+          <li>Il cliente riceve un diritto d'uso non esclusivo e non cedibile, per la durata del rapporto e per le persone del suo piano.</li>
+          <li>Non è permesso copiare, modificare, decodificare o rivendere il programma, salvo i casi ammessi dalla legge.</li>
+          <li>I dati e i documenti del cliente restano del cliente.</li>
+        </ul>
+      </section>
+      <section id="tc-dati">
+        <h2>I dati del cliente</h2>
+        <ul>
+          <li>Usiamo i dati del cliente solo per dargli il servizio.</li>
+          <li>Non li usiamo mai per altri clienti né per pubblicità, e non li vendiamo.</li>
+          <li>Email, allegati e documenti restano sui computer del cliente. Dal servizio di squadra passa solo il lavoro comune.</li>
+        </ul>
+        <p>Per i dati personali che passano dai nostri servizi siamo responsabili del trattamento. Le regole sono nell'<a href="#dpa">accordo sul trattamento dei dati</a>, che fa parte di queste condizioni.</p>
+      </section>
+      <section id="tc-fine">
+        <h2>Fine del rapporto</h2>
+        <ul>
+          <li>Prima della fine il cliente può esportare i suoi dati in formati di uso comune. Se serve, lo aiutiamo noi.</li>
+          <li>Dopo la fine i dati restano disponibili per l'esportazione per <span class="todo">[giorni da definire]</span>.</li>
+          <li>Poi cancelliamo i dati del cliente dal servizio di squadra entro <span class="todo">[30]</span> giorni dalla fine. Teniamo solo ciò che la legge ci obbliga a conservare, come le nostre fatture.</li>
+          <li>I dati sui computer del cliente restano al cliente, che decide se conservarli o cancellarli.</li>
+        </ul>
+      </section>
+      <section id="tc-modifiche">
+        <h2>Modifiche</h2>
+        <ul>
+          <li>Possiamo aggiornare queste condizioni. Le modifiche le comunichiamo per email con <span class="todo">[30]</span> giorni di anticipo, e valgono dal rinnovo.</li>
+          <li>Se il cliente non le accetta, può dare disdetta prima del rinnovo, senza costi.</li>
+          <li>La data dell'ultimo aggiornamento è scritta in alto.</li>
+        </ul>
+      </section>
+      <section id="tc-legge">
+        <h2>Legge e foro</h2>
+        <ul>
+          <li>Queste condizioni sono regolate dalla legge italiana.</li>
+          <li>Se una clausola non fosse valida, le altre restano valide.</li>
+          <li>Un accordo scritto e firmato tra le parti prevale su queste condizioni, per i punti che regola.</li>
+        </ul>
+        <p>Per ogni controversia è competente in via esclusiva il foro di <span class="todo">[città]</span>.</p>
+      </section>
+      <section id="tc-contatti">
+        <h2>Contatti</h2>
+        <div class="lg-box">
+          <p>Per domande su queste condizioni, per la disdetta o per l'assistenza:</p>
+          <p><b>Email:</b> <span class="todo">[indirizzo da inserire]</span></p>
+          <p><b>PEC:</b> <span class="todo">[da inserire]</span></p>
+          <p><b>Telefono:</b> Alessandro 366 314 2858 · Edoardo 346 746 5990</p>
+        </div>
+        <p>Il contratto da firmare riporta queste stesse condizioni.</p>
+        <p><a class="btn small lg-ret" href="#inizio">Torna al sito</a></p>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- ACCORDO SUL TRATTAMENTO DEI DATI, art. 28 GDPR (si apre con #dpa e #dpa-...) -->
+<div class="legal" id="dpa" aria-labelledby="dpa-title">
+  <div class="lg-hero"><div class="wrap">
+    <a class="lg-back lg-ret" href="#inizio"><svg class="i"><use href="#i-arrow"/></svg>Torna al sito</a>
+    <nav class="lg-pages" aria-label="Note legali"><a href="#privacy">Privacy e policy</a><a href="#termini">Condizioni di servizio</a><a href="#dpa" aria-current="page">Trattamento dei dati</a></nav>
+    <span class="lg-over">Note legali · aggiornata il 9 novembre 2026</span>
+    <h1 id="dpa-title">Accordo sul trattamento dei dati</h1>
+    <p class="lg-lead">Allegato alle condizioni di servizio. È la nomina a responsabile del trattamento prevista dall'articolo 28 del GDPR.</p>
+    <p class="lg-draft"><b>Bozza in revisione.</b> Le parti <span class="todo">evidenziate</span> si completano con i dati della società.</p>
+  </div></div>
+  <div class="wrap lg-read">
+    <nav class="lg-toc" aria-label="Indice dell'accordo sul trattamento dei dati">
+      <a href="#dpa-parti">Chi sono le parti</a><a href="#dpa-oggetto">Oggetto e durata</a><a href="#dpa-natura">Natura e finalità</a><a href="#dpa-dati">Dati e interessati</a><a href="#dpa-obblighi">Obblighi del responsabile</a><a href="#dpa-sicurezza">Misure di sicurezza</a><a href="#dpa-violazioni">Violazioni dei dati</a><a href="#dpa-sub">Sub-responsabili</a><a href="#dpa-estero">Trasferimenti fuori dall'UE</a><a href="#dpa-fine">Fine del trattamento</a><a href="#dpa-verifiche">Verifiche</a><a href="#dpa-contatti">Contatti</a>
+    </nav>
+    <div class="lg-doc">
+      <section id="dpa-parti">
+        <h2>Chi sono le parti</h2>
+        <ul>
+          <li><b>Titolare del trattamento:</b> l'azienda cliente che attiva Legatus.</li>
+          <li><b>Responsabile del trattamento:</b> <span class="todo">[Ragione sociale]</span>, con sede in <span class="todo">[indirizzo]</span>, partita IVA <span class="todo">[da inserire]</span>.</li>
+        </ul>
+        <p>Questo accordo fa parte delle <a href="#termini">condizioni di servizio</a> e vale quando il cliente le accetta. Su richiesta lo firmiamo anche come documento separato.</p>
+      </section>
+      <section id="dpa-oggetto">
+        <h2>Oggetto e durata</h2>
+        <ul>
+          <li>Il responsabile tratta dati personali per conto del titolare solo per fornire Legatus: il servizio di squadra, gli aggiornamenti, l'intelligenza artificiale e, se il cliente lo attiva, l'invio delle fatture al Sistema di Interscambio.</li>
+          <li>Email, allegati e documenti restano sui computer del cliente. Il responsabile li vede solo se il cliente glieli mostra o glieli invia, per esempio durante l'assistenza.</li>
+          <li>L'accordo dura quanto il rapporto regolato dalle condizioni di servizio, più il tempo necessario per restituire e cancellare i dati.</li>
+        </ul>
+      </section>
+      <section id="dpa-natura">
+        <h2>Natura e finalità</h2>
+        <div class="lg-table"><table>
+          <thead><tr><th>Trattamento</th><th>Cosa si fa</th><th>Perché</th></tr></thead>
+          <tbody>
+            <tr><td>Lavoro di squadra</td><td>Conservare e tenere allineati ordini, clienti, scadenze, magazzino, chi segue cosa e impostazioni</td><td>Far lavorare insieme le persone del cliente</td></tr>
+            <tr><td>Intelligenza artificiale</td><td>Inviare il testo necessario alla singola richiesta e ricevere una proposta</td><td>Riassumere, capire le richieste, preparare bozze</td></tr>
+            <tr><td>Invio delle fatture, se attivato</td><td>Trasmettere le fatture al Sistema di Interscambio e conservarle a norma</td><td>Adempimenti fiscali del cliente</td></tr>
+            <tr><td>Assistenza</td><td>Leggere i dati che il cliente ci mostra o ci invia</td><td>Risolvere i problemi segnalati</td></tr>
+          </tbody>
+        </table></div>
+        <p>Il responsabile non usa i dati per scopi propri, non li usa per altri clienti né per pubblicità, e non li vende.</p>
+      </section>
+      <section id="dpa-dati">
+        <h2>Dati e interessati</h2>
+        <h3>Di chi sono i dati</h3>
+        <ul>
+          <li>Dipendenti e collaboratori del cliente che usano Legatus.</li>
+          <li>Clienti e fornitori del cliente, e le loro persone di riferimento.</li>
+          <li>Altre persone che scrivono al cliente o ricevono le sue email.</li>
+        </ul>
+        <h3>Quali dati</h3>
+        <ul>
+          <li>Dati di contatto e anagrafici: nome, azienda, email, telefono, indirizzo.</li>
+          <li>Dati commerciali e contabili: ordini, documenti, fatture, scadenze, pagamenti, coordinate bancarie.</li>
+          <li>Contenuti delle email e degli allegati, solo nella parte necessaria alla singola richiesta.</li>
+          <li>Dati sull'uso del programma: chi ha fatto cosa e quando, permessi.</li>
+        </ul>
+        <p>Legatus non è pensato per dati sulla salute o altre categorie particolari. Se compaiono in un'email, sono trattati con le stesse misure e solo per la singola richiesta.</p>
+      </section>
+      <section id="dpa-obblighi">
+        <h2>Obblighi del responsabile</h2>
+        <ul>
+          <li><b>Istruzioni documentate.</b> Tratta i dati solo secondo le istruzioni del titolare: queste condizioni, questo accordo e le scelte fatte nel programma, come caselle collegate, permessi e funzioni attivate. Se un'istruzione gli sembra contraria alla legge, lo segnala subito.</li>
+          <li><b>Riservatezza.</b> Le persone autorizzate a trattare i dati sono tenute alla riservatezza e vedono solo ciò che serve.</li>
+          <li><b>Sicurezza.</b> Adotta le misure descritte più sotto.</li>
+          <li><b>Assistenza.</b> Aiuta il titolare a rispondere alle richieste delle persone interessate, come accesso, correzione o cancellazione, e negli obblighi su sicurezza, valutazione d'impatto e consultazione del Garante, per la parte che riguarda i suoi servizi.</li>
+          <li><b>Richieste delle autorità.</b> Se un'autorità chiede i dati, avvisa il titolare, salvo che la legge lo vieti.</li>
+        </ul>
+      </section>
+      <section id="dpa-sicurezza">
+        <h2>Misure di sicurezza</h2>
+        <ul>
+          <li>Collegamenti cifrati verso il servizio di squadra, la posta e i fornitori.</li>
+          <li>Dati del lavoro di squadra conservati su Cloudflare con giurisdizione dei dati nell'Unione europea.</li>
+          <li>Aziende separate: ogni azienda ha il suo spazio, e ogni persona riceve solo le aree che ha il permesso di vedere.</li>
+          <li>Password e chiavi nel deposito protetto di Windows, mai nei file di configurazione o nei registri.</li>
+          <li>Registro delle azioni consultabile dall'amministratore. Il registro dell'intelligenza artificiale annota quando e per quale compito, mai il contenuto.</li>
+          <li>Conferma di una persona prima di ogni invio e di ogni scrittura.</li>
+        </ul>
+      </section>
+      <section id="dpa-violazioni">
+        <h2>Violazioni dei dati</h2>
+        <p>Se scopre una violazione che riguarda i dati del titolare, il responsabile lo avvisa senza ingiustificato ritardo e comunque entro 48 ore, per email e per telefono.</p>
+        <p>Comunica cosa è successo, quali dati e quali persone riguarda, le conseguenze probabili e le misure prese o proposte. Così il titolare può decidere sulla notifica al Garante entro 72 ore e sull'eventuale comunicazione alle persone interessate.</p>
+      </section>
+      <section id="dpa-sub">
+        <h2>Sub-responsabili</h2>
+        <p>Il titolare autorizza il responsabile a servirsi dei fornitori qui sotto. A ciascuno il responsabile impone gli stessi obblighi di protezione dei dati di questo accordo, e risponde del loro operato.</p>
+        <div class="lg-table"><table>
+          <thead><tr><th>Fornitore</th><th>Per cosa</th><th>Dove</th></tr></thead>
+          <tbody>
+            <tr><td>Cloudflare</td><td>Servizio di squadra, aggiornamenti e intelligenza artificiale, come prima scelta</td><td>Società con sede negli Stati Uniti. Dati del lavoro di squadra nell'Unione europea. Intelligenza artificiale: <span class="todo">[luogo da confermare]</span></td></tr>
+            <tr><td>Groq</td><td>Intelligenza artificiale, solo come ultima riserva</td><td>Stati Uniti</td></tr>
+            <tr><td>Openapi</td><td>Invio delle fatture al Sistema di Interscambio e conservazione a norma, solo se il cliente lo attiva</td><td>Italia</td></tr>
+          </tbody>
+        </table></div>
+        <p>Il fornitore della posta, come Google, Microsoft o il fornitore della posta aziendale e della PEC, non è un nostro sub-responsabile: il cliente ha già un suo rapporto con lui. Lo stesso vale per le fatture inviate dalla PEC del cliente.</p>
+        <p>Se aggiungiamo o cambiamo un sub-responsabile, avvisiamo il titolare con <span class="todo">[30]</span> giorni di anticipo. Il titolare può opporsi per motivi legati alla protezione dei dati e, se non troviamo una soluzione, dare disdetta senza penali.</p>
+        <p>Elenco firmato, con ragione sociale, sede e garanzie di ogni fornitore: <span class="todo">[da allegare]</span>.</p>
+      </section>
+      <section id="dpa-estero">
+        <h2>Trasferimenti fuori dall'UE</h2>
+        <ul>
+          <li>Alcuni fornitori hanno sede negli Stati Uniti. Quando i dati escono dall'Unione europea, il trasferimento è protetto da clausole contrattuali standard o dal Data Privacy Framework, secondo il fornitore.</li>
+          <li>Verso Groq va solo il testo necessario alla singola richiesta, e solo come ultima riserva.</li>
+        </ul>
+        <p>Uso dei testi per addestrare modelli da parte dei fornitori: <span class="todo">[da confermare con il contratto del fornitore]</span>.</p>
+      </section>
+      <section id="dpa-fine">
+        <h2>Fine del trattamento</h2>
+        <ul>
+          <li>Alla fine del rapporto il titolare può esportare i suoi dati, come descritto nelle <a href="#tc-fine">condizioni di servizio</a>.</li>
+          <li>Poi il responsabile cancella i dati dal servizio di squadra entro <span class="todo">[30]</span> giorni dalla fine e, su richiesta, lo conferma per iscritto. Conserva solo ciò che la legge impone.</li>
+        </ul>
+        <p>Fatture già in conservazione a norma: <span class="todo">[modalità da definire con l'intermediario]</span>.</p>
+      </section>
+      <section id="dpa-verifiche">
+        <h2>Verifiche</h2>
+        <ul>
+          <li>Il responsabile mette a disposizione del titolare le informazioni che servono a dimostrare il rispetto di questo accordo.</li>
+          <li>Il titolare può fare verifiche, anche tramite un revisore incaricato e tenuto alla riservatezza, senza accedere ai dati di altri clienti.</li>
+        </ul>
+        <p>Le verifiche si concordano con <span class="todo">[15]</span> giorni di preavviso.</p>
+      </section>
+      <section id="dpa-contatti">
+        <h2>Contatti</h2>
+        <div class="lg-box">
+          <p>Per questo accordo, per le richieste delle persone interessate e per le violazioni dei dati:</p>
+          <p><b>Email:</b> <span class="todo">[indirizzo da inserire]</span></p>
+          <p><b>PEC:</b> <span class="todo">[da inserire]</span></p>
+          <p><b>Telefono:</b> Alessandro 366 314 2858 · Edoardo 346 746 5990</p>
+        </div>
+        <p><a class="btn small lg-ret" href="#inizio">Torna al sito</a></p>
+      </section>
+    </div>
+  </div>
+</div>
+<script>
+/* SITO-DEMO (19/11; SITO-P3 04/12: foto nuove, temi chiaro e scuro): pagine e temi della finestra in alto. Le foto sono schermate vere del programma, con dati di prova. */
+(function(){
+  var shots=document.getElementById('demo-shots');if(!shots)return;
+  var win=document.getElementById('demo-window'),stage=win.closest('.stage'),cap=document.getElementById('demo-caption'),hint=document.getElementById('demo-hint');
+  var tabs=[].slice.call(document.querySelectorAll('.demo-tabs [data-page]')),ink=document.querySelector('.demo-ink');
+  var themes=[].slice.call(document.querySelectorAll('[data-theme-pick]'));
+  var PAGES=['oggi','approvare','posta','clienti','bilancio','team'],THEMES=['chiaro','scuro'];
+  var CAP={oggi:"Oggi: quello che conta stamattina, già messo in ordine.",approvare:"Da approvare: niente parte senza il tuo sì, con l'anteprima davanti.",posta:"Posta: ogni email già letta, con cosa chiede e cosa fare.",clienti:"Clienti: ogni cliente in una scheda, con quello che c'è da fare.",bilancio:"Bilancio: scadenze, incassi e pagamenti, in ordine di urgenza.",team:"Team: chi segue cosa, chi aspetta una risposta e il lavoro di ognuno."};
+  var ALT={oggi:"La pagina Oggi di Legatus: cosa conta stamattina, le email da leggere subito, gli ordini da controllare e cosa aspetta il tuo sì",approvare:"Da approvare: la risposta a Villa Interni con la conferma d'ordine e un prezzo diverso dal listino segnalato",posta:"Posta: l'ordine di Leone Moda già letto, con articoli, quantità e cosa fare",clienti:"Clienti: le fatture da incassare, la ricerca e quello che Legatus sa di clienti, fornitori e documenti",bilancio:"Bilancio: le scadenze da incassare e da pagare, dalle scadute ai prossimi giorni",team:"Team: chi aspetta una risposta, le attività in ritardo e il lavoro di ognuno"};
+  var state={page:'oggi',theme:'chiaro'},busy=0;
+  function src(p,th){return 'img/'+p+'-'+th+'.webp';}
+  function moveInk(){var on=tabs.filter(function(b){return b.getAttribute('aria-selected')==='true';})[0];if(!on||!ink)return;ink.style.width=on.offsetWidth+'px';ink.style.height=on.offsetHeight+'px';ink.style.transform='translate('+on.offsetLeft+'px,'+on.offsetTop+'px)';var box=on.parentNode;if(box.scrollWidth>box.clientWidth){var l=on.offsetLeft-(box.clientWidth-on.offsetWidth)/2;box.scrollTo({left:Math.max(0,l),behavior:'smooth'});}}
+  function setCaption(){var it=CAP[state.page];cap.textContent=it;cap.classList.remove('is-new');void cap.offsetWidth;cap.classList.add('is-new');}
+  function show(kind,origin){
+    var id=++busy,img=new Image();img.className='shot';img.width=1536;img.height=864;img.alt=ALT[state.page];img.src=src(state.page,state.theme);
+    if(origin){img.style.setProperty('--cx',origin.x+'%');img.style.setProperty('--cy',origin.y+'%');}
+    var done=function(){if(id!==busy)return;img.classList.add(kind==='theme'?'is-theme':'is-in');shots.appendChild(img);
+      var olds=[].slice.call(shots.querySelectorAll('.shot')).filter(function(x){return x!==img;});
+      setTimeout(function(){olds.forEach(function(o){if(o.parentNode)o.parentNode.removeChild(o);});},800);
+      if(window.legatusLang&&window.legatusLang()==='en')window.dispatchEvent(new Event('resize'));};
+    (img.decode?img.decode():Promise.resolve()).then(done,done);
+    win.setAttribute('data-theme',state.theme);if(stage)stage.setAttribute('data-theme',state.theme);
+  }
+  function go(p){if(p===state.page)return;state.page=p;tabs.forEach(function(b){b.setAttribute('aria-selected',b.dataset.page===p?'true':'false');});moveInk();setCaption();show('page');hideHint();}
+  function theme(th,btn){if(th===state.theme)return;state.theme=th;themes.forEach(function(b){b.setAttribute('aria-checked',b.dataset.themePick===th?'true':'false');});
+    var r=win.getBoundingClientRect(),b=btn&&btn.getBoundingClientRect(),o=b?{x:Math.max(0,Math.min(100,(b.left+b.width/2-r.left)/r.width*100)),y:0}:null;show('theme',o);}
+  function hideHint(){if(hint)hint.classList.add('is-gone');}
+  tabs.forEach(function(b){b.addEventListener('click',function(){go(b.dataset.page);});});
+  document.querySelector('.demo-tabs').addEventListener('keydown',function(e){var i=tabs.indexOf(document.activeElement);if(i<0)return;var n=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:-9;if(n===-9)return;e.preventDefault();n=(n+tabs.length)%tabs.length;tabs[n].focus();go(tabs[n].dataset.page);});
+  [].forEach.call(document.querySelectorAll('#demo-hot [data-page]'),function(b){b.addEventListener('click',function(){go(b.dataset.page);});});
+  themes.forEach(function(b){b.addEventListener('click',function(){theme(b.dataset.themePick,b);});});
+  window.addEventListener('resize',moveInk);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(moveInk);moveInk();
+  /* Le altre foto si caricano dopo, quando la pagina è ferma: il cambio è subito pronto. */
+  var pre=function(){PAGES.forEach(function(p){THEMES.forEach(function(th){var i=new Image();i.src=src(p,th);});});};
+  if('requestIdleCallback' in window)requestIdleCallback(pre,{timeout:3000});else setTimeout(pre,1500);
+})();
+</script>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  /* Prenotazione demo */
+  var GIORNI=['dom','lun','mar','mer','gio','ven','sab'],MESI=['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];
+  var ORARI=['9:30','11:00','14:30','16:30'],slot={day:null,time:null},dayBox=$('day-chips'),timeBox=$('time-chips');
+  (function(){var d=new Date();d.setHours(12,0,0,0);var out=[];
+    while(out.length<6){d.setDate(d.getDate()+1);var w=d.getDay();if(w!==0&&w!==6)out.push(new Date(d));}
+    dayBox.innerHTML=out.map(function(x,i){var g=GIORNI[x.getDay()];return '<button type="button" class="chipbtn" aria-pressed="false" data-label="'+g+' '+x.getDate()+' '+MESI[x.getMonth()]+'">'+g.charAt(0).toUpperCase()+g.slice(1)+'<small>'+x.getDate()+' '+MESI[x.getMonth()]+'</small></button>';}).join('');
+    timeBox.innerHTML=ORARI.map(function(t){return '<button type="button" class="chipbtn" aria-pressed="false" data-t="'+t+'" disabled>'+t+'</button>';}).join('');
+  })();
+  function slotText(){return slot.day&&slot.time?slot.day+' alle '+slot.time:null;}
+  function updSlot(){
+    [].forEach.call(dayBox.children,function(b){b.setAttribute('aria-pressed',b.dataset.label===slot.day?'true':'false');});
+    [].forEach.call(timeBox.children,function(b){b.disabled=!slot.day;b.setAttribute('aria-pressed',b.dataset.t===slot.time?'true':'false');});
+    var n=$('slot-note');
+    if(slotText())n.innerHTML='Hai scelto <b>'+slotText()+'</b>. Ti mandiamo la conferma per email.';
+    else if(slot.day)n.textContent='Ora scegli un orario.';
+    else n.textContent='Nessun orario scelto: ti proponiamo noi una data.';
+  }
+  dayBox.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;slot.day=slot.day===b.dataset.label?null:b.dataset.label;if(!slot.day)slot.time=null;updSlot();});
+  timeBox.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled)return;slot.time=slot.time===b.dataset.t?null:b.dataset.t;updSlot();});
+  updSlot();
+  $('access').addEventListener('submit',function(e){
+    e.preventDefault();var st=$('form-status'),f=this;
+    var miss=[].slice.call(f.querySelectorAll('[required]')).filter(function(i){return !i.value.trim();});
+    if(miss.length){st.textContent='Compila nome, azienda ed email per inviare la richiesta.';miss[0].focus();return;}
+    if(!$('f-email').checkValidity()){st.textContent='Controlla l’indirizzo email: sembra incompleto.';$('f-email').focus();return;}
+    if(!$('f-privacy').checked){st.textContent='Per inviare la richiesta conferma di aver letto l’informativa privacy.';$('f-privacy').focus();return;}
+    var who=$('f-name').value.trim().split(' ')[0].replace(/[<>&"]/g,'');
+    /* La richiesta parte su WhatsApp ad Alessandro, già scritta: funziona per ogni visitatore, senza server. */
+    var val=function(id){return $(id).value.trim();};
+    var lines=['Richiesta di demo dal sito di Legatus','Nome: '+val('f-name'),'Azienda: '+val('f-company'),'Email: '+val('f-email')];
+    if(val('f-phone'))lines.push('Telefono: '+val('f-phone'));
+    lines.push('Persone in ufficio: '+val('f-size'),'Gestionale: '+val('f-erp'));
+    if(slotText())lines.push('Quando: '+slotText());
+    if(val('f-msg'))lines.push('Messaggio: '+val('f-msg'));
+    var wa='https://wa.me/393663142858?text='+encodeURIComponent(lines.join('\n'));
+    $('formcard').innerHTML='<div class="thanks" role="status"><h3>Grazie'+(who?', '+who:'')+'.</h3><p>'+(slotText()?'Abbiamo preso nota della tua richiesta per <b>'+slotText()+'</b>.':'Abbiamo preso nota della tua richiesta.')+'</p><p>Ultimo passo: la richiesta è già scritta, mandala su WhatsApp.</p><a class="btn" id="wa-send" href="'+wa+'" target="_blank" rel="noopener">Manda su WhatsApp</a><p style="font-size:14px">Preferisci chiamare? Alessandro 366 314 2858 · Edoardo 346 746 5990.</p></div>';
+  });
+
+  /* Copia numeri */
+  document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){
+    var msg=b.closest('.person').querySelector('.copied'),num=b.dataset.copy;
+    function done(t){msg.textContent=t;clearTimeout(b._t);b._t=setTimeout(function(){msg.textContent='';},2200);}
+    function sel(){var el=b.closest('.person').querySelector('.num'),rg=document.createRange();rg.selectNodeContents(el);var s=window.getSelection();s.removeAllRanges();s.addRange(rg);done('Numero selezionato: copialo con Ctrl+C');}
+    try{navigator.clipboard.writeText(num).then(function(){done('Numero copiato');},sel);}catch(err){sel();}
+  });});
+
+  /* Privacy: pagina a parte */
+  var root=document.documentElement,LEGAL=/^#(privacy|cookie|termini|dpa|pv-[a-z]+|tc-[a-z]+|dpa-[a-z]+)$/,alias={'#cookie':'pv-cookie'},base=document.title,ret=0,
+    PAGE={privacy:'Privacy e policy',termini:'Condizioni di servizio',dpa:'Accordo sul trattamento dei dati'};
+  function page(h){return /^#(termini|tc-)/.test(h)?'termini':/^#dpa/.test(h)?'dpa':'privacy';}
+  function go(el,y){if(el)el.scrollIntoView({block:'start'});else window.scrollTo(0,y||0);}
+  function route(){
+    var h=location.hash,on=root.classList.contains('legal-on');
+    if(LEGAL.test(h)){if(!on)ret=window.scrollY;var p=page(h);root.setAttribute('data-legal',p);root.classList.add('legal-on');document.title=PAGE[p]+' · Legatus';var id=alias[h]||(h==='#'+p?'':h.slice(1));go(id&&document.getElementById(id));}
+    else if(on){root.classList.remove('legal-on');document.title=base;var t=h&&h.length>1&&document.getElementById(h.slice(1));if(t&&t.id!=='inizio')go(t);else go(null,ret);}
+  }
+  document.querySelectorAll('.lg-ret').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();try{history.pushState(null,'',location.pathname+location.search);}catch(x){}root.classList.remove('legal-on');document.title=base;go(null,ret);});});
+  window.addEventListener('hashchange',route);route();
+})();
+</script>
+<script>
+/* Lingua: italiano (originale) e inglese. Niente pagina doppia: un dizionario IT→EN applicato ai testi e agli attributi.
+   L'italiano di ogni testo cambiato resta in memoria per tornare indietro. Con l'inglese attivo, un osservatore traduce
+   anche ciò che gli script scrivono dopo (finestra, mazzo, prezzi, orari, modulo, privacy). Scelta: #en/#it, poi la
+   scelta salvata, poi la lingua del browser. Le schermate del programma restano in italiano. */
+(function(){
+  var root=document.documentElement,KEY='legatus-lang',lang='it';
+  function norm(s){return s.replace(/[‘’]/g,"'").replace(/\s+/g,' ').trim();}
+  var P=[
+  /* Sito F (11 novembre) */
+  ["La pagina Oggi di Legatus: cosa conta stamattina, le email da leggere subito, gli ordini da controllare e cosa aspetta il tuo sì","The Legatus Today page: what matters this morning, the emails to read now, the orders to check and what is waiting for your yes"],
+  ["Ordine letto: 2 righe","Order read: 2 lines"],
+  ["08:12 · Leone Moda","08:12 · Leone Moda"],
+  ["Aspetta il tuo sì","Waiting for your yes"],
+  ["Villa Interni · 3.502,70 €","Villa Interni · €3,502.70"],
+  ["Legge.","Reads."],
+  ["Prepara.","Prepares."],
+  ["Aspetta il tuo sì.","Waits for your yes."],
+  ["Legatus lavora sulla posta dell'ufficio: email, PEC, ordini in PDF. Prepara risposte, conferme e fatture. Non invia niente senza una persona.","Legatus works on your office mail: emails, certified mail, PDF orders. It prepares replies, confirmations and invoices. Nothing is sent without a person."],
+  ["Cosa fa","What it does"],
+  ["Cosa fa in un'ora","What it does in an hour"],
+  ["Squadra","Team"],
+  ["Lingua","Language"],
+  ["Menu","Menu"],
+  ["Da approvare · ordine di Villa Interni, pronto in 2 minuti","To approve · Villa Interni's order, ready in 2 minutes"],
+  ["In Da approvare: la risposta a Villa Interni con le tre righe dell'ordine, un prezzo diverso dal listino segnalato, il PDF allegato e il pulsante Approva e invia","In To approve: the reply to Villa Interni with the three order lines, a price that differs from the list flagged, the PDF attached and the Approve and send button"],
+  ["Lunedì, 8:12.","Monday, 8:12."],
+  ["Quello che Legatus ha già fatto prima che tu finisca il caffè.","What Legatus has done before you finish your coffee."],
+  ["Letto l'ordine di Leone Moda: 20 metri di Velluto 55, codici del loro listino abbinati ai vostri","Read Leone Moda's order: 20 metres of Velluto 55, their price-list codes matched to yours"],
+  ["Trovata una PEC dell'Agenzia delle Entrate, con la data entro cui rispondere","Found a certified email from the tax agency, with the date to reply by"],
+  ["Preparata la risposta a Villa Interni con la conferma d'ordine in PDF","Prepared the reply to Villa Interni with the order confirmation as a PDF"],
+  ["Fermata un'email che chiede di pagare su un IBAN nuovo","Stopped an email asking to pay to a new IBAN"],
+  ["2 righe","2 lines"],
+  ["60 giorni","60 days"],
+  ["sospetta","suspicious"],
+  ["I fatti.","The facts."],
+  ["Una riga per cosa.","One line each."],
+  ["Legge","Reads"],
+  ["Prepara","Prepares"],
+  ["Invia","Sends"],
+  ["Posta","Mail"],
+  ["Gestionale","Management software"],
+  ["Dati","Data"],
+  ["Email, PEC, ordini in PDF, fatture elettroniche, fogli Excel e CSV","Emails, certified mail, PDF orders, e-invoices, Excel and CSV files"],
+  ["Risposte, conferme d'ordine, bolle, fatture, solleciti","Replies, order confirmations, delivery notes, invoices, reminders"],
+  ["Solo dopo il sì di una persona, con l'anteprima davanti","Only after a person says yes, with the preview in front of them"],
+  ["Gmail, Outlook e Microsoft 365, posta aziendale, PEC","Gmail, Outlook and Microsoft 365, company mail, certified mail"],
+  ["Legge Mexal e Odoo, solo in lettura; gli altri li colleghiamo noi","Reads Mexal and Odoo, read-only; we connect the others for you"],
+  ["Sul vostro computer; quello che condividete con i colleghi resta nell'Unione europea","On your computer; what you share with colleagues stays in the European Union"],
+  ["Si installa in un minuto e si aggiorna da solo","Installs in a minute and updates itself"],
+  ["Inviti. Entrano. Fatto.","Invite. They're in. Done."],
+  ["Lo imposta chi amministra, una volta.","Set up once, by whoever runs it."],
+  ["Il titolare invita i colleghi.","The owner invites the team."],
+  ["Per ognuno sceglie ufficio, ruolo e piano, una volta sola.","For each person they pick office, role and plan, once."],
+  ["Il collega apre l'email e preme «Entra».","Your colleague opens the email and presses «Enter»."],
+  ["Trova Legatus già pronto. Collega solo la sua posta.","Legatus is already set up. They only connect their own mail."],
+  ["Chi se ne va, esce in tre passi.","Someone leaves: three steps."],
+  ["Il suo lavoro aperto passa a un collega. Per 30 giorni si può tornare indietro.","Their open work goes to a colleague. For 30 days you can undo it."],
+  ["Due piani. Per persona.","Two plans. Per person."],
+  ["Ognuno ha il piano che gli serve.","Everyone gets the plan they need."],
+  ["Un piano. Per persona.","One plan. Per person."],
+  ["Tutto Legatus, per ognuno che lo usa.","All of Legatus, for everyone who uses it."],
+  ["Ordini, risposte e conferme in PDF","Orders, replies and PDF confirmations"],
+  ["Clienti, attività, documenti e squadra","Customers, tasks, documents and team"],
+  ["Il vostro gestionale letto, mai toccato","Your management software read, never touched"],
+  ["Un ufficio di 5 persone: 295 € al mese","An office of 5 people: €295 a month"],
+  [", più IVA. 14 giorni di prova per tutta l'azienda; poi un solo abbonamento, una sola data di pagamento. Attivazione 200 € una volta sola, seguita da noi. Pagando l'anno, due mesi gratis.",", plus VAT. A 14-day trial for the whole company; then one subscription, one payment date. Set-up €200 once, done with us. Pay yearly and get two months free."],
+  ["Pagine del programma","App pages"],
+  ["Bilancio","Accounts"],
+  ["Clienti: ogni cliente in una scheda, con quello che c'è da fare.","Customers: every customer on one card, with what needs doing."],
+  ["Bilancio: scadenze, incassi e pagamenti, in ordine di urgenza.","Accounts: due dates, payments in and out, by urgency."],
+  ["Team: chi segue cosa, chi aspetta una risposta e il lavoro di ognuno.","Team: who handles what, who is waiting for a reply and everyone's workload."],
+  ["Da approvare: la risposta a Villa Interni con la conferma d'ordine e un prezzo diverso dal listino segnalato","To approve: the reply to Villa Interni with the order confirmation and a price that differs from the list flagged"],
+  ["Clienti: le fatture da incassare, la ricerca e quello che Legatus sa di clienti, fornitori e documenti","Customers: invoices to collect, search, and what Legatus knows about customers, suppliers and documents"],
+  ["Bilancio: le scadenze da incassare e da pagare, dalle scadute ai prossimi giorni","Accounts: amounts to collect and to pay, from overdue to the coming days"],
+  ["Team: chi aspetta una risposta, le attività in ritardo e il lavoro di ognuno","Team: who is waiting for a reply, overdue tasks and everyone's workload"],
+  ["Focus","Focus"],
+  ["a persona al mese, più IVA","per person per month, plus VAT"],
+  ["Posta, PEC e Da approvare","Mail, certified mail and To approve"],
+  ["Ordini e risposte dai clienti","Customer orders and replies"],
+  ["Clienti, attività, documenti","Customers, tasks, documents"],
+  ["Tutto Essential","Everything in Essential"],
+  ["Amministrazione: fatture, scadenze, prima nota","Administration: invoices, due dates, bookkeeping"],
+  ["Magazzino: giacenze, bolle, acquisti","Warehouse: stock, delivery notes, purchasing"],
+  ["Un ufficio di 5 persone: da 250 € al mese","An office of 5 people: from €250 a month"],
+  [", più IVA. 14 giorni di prova per tutta l'azienda, con tutto aperto; poi un solo abbonamento, una sola data di pagamento. Attivazione 200 € una volta sola, seguita da noi. Pagando l'anno, due mesi gratis.",", plus VAT. A 14-day trial for the whole company, with everything open; then one subscription, one payment date. Set-up €200 once, done with us. Pay yearly and get two months free."],
+  ["Invia qualcosa da solo?","Does it send anything on its own?"],
+  ["No. Ogni email, conferma o fattura aspetta il sì di una persona, con l'anteprima davanti.","No. Every email, confirmation or invoice waits for a person's yes, with the preview in front of them."],
+  ["No. Legatus lavora accanto a quello che usate: legge clienti, scadenze e giacenze, così risponde con i numeri giusti. Mexal e Odoo li collega l'amministratore in un minuto; per gli altri lo facciamo noi.","No. Legatus works next to what you use: it reads customers, due dates and stock, so it replies with the right numbers. Your administrator connects Mexal and Odoo in a minute; for the others, we do it."],
+  ["Scrive nel nostro gestionale?","Does it write to our management software?"],
+  ["No. Lo legge soltanto. Ordini, fatture e registrazioni restano nelle vostre mani.","No. It only reads it. Orders, invoices and entries stay in your hands."],
+  ["Funziona con la nostra posta?","Does it work with our mail?"],
+  ["Gmail, Outlook e Microsoft 365, la posta aziendale e la PEC, anche più caselle insieme.","Gmail, Outlook and Microsoft 365, company mail and certified mail, several mailboxes at once."],
+  ["Chi legge la nostra posta?","Who reads our mail?"],
+  ["Legatus, solo per preparare il lavoro. Nessuno di noi la legge. Il dettaglio è nell'","Legatus, only to prepare the work. None of us reads it. The details are in the "],
+  ["Su quali computer?","On which computers?"],
+  ["Windows 10 e 11. Si installa in un minuto e si aggiorna da solo all'apertura.","Windows 10 and 11. It installs in a minute and updates itself when opened."],
+  ["Vediamolo sul tuo ufficio.","Let's see it on your office."],
+  ["Mezz'ora online, sui casi veri della tua posta. Nessun impegno.","Half an hour online, on real cases from your mail. No commitment."],
+  ["Quando?","When?"],
+  ["Di cosa si occupa il tuo ufficio, in due righe.","What your office does, in two lines."],
+  ["© 2026 Legatus · Prezzi IVA esclusa","© 2026 Legatus · Prices exclude VAT"],
+  ["Cookie policy","Cookie policy"],
+  /* Barra, menu, piè di pagina */
+  ["Sito Legatus 2.0","Legatus website 2.0"],
+  ["Privacy e policy · Legatus","Privacy and policy · Legatus"],
+  ["Legatus, torna all'inizio","Legatus, back to top"],
+  ["Sezioni","Sections"],
+  ["Il programma","The app"],
+  ["Fatture e magazzino","Invoices and warehouse"],
+  ["Dal vecchio programma","From your old software"],
+  ["Sicurezza","Security"],
+  ["Prezzi","Pricing"],
+  ["Contatti","Contact"],
+  ["Prenota una demo","Book a demo"],
+  ["Prova Legatus 14 giorni","Try Legatus for 14 days"],
+  ["Il programma che prepara il lavoro dell'ufficio. Le decisioni restano a te.","The app that gets your office work ready. The decisions stay with you."],
+  ["Prodotto","Product"],
+  ["Azienda","Company"],
+  ["Note legali","Legal"],
+  ["Domande frequenti","Frequently asked questions"],
+  ["Informativa privacy","Privacy policy"],
+  ["Termini di servizio","Terms of service"],
+  ["© 2026 Legatus · [Ragione sociale] · P.IVA [da inserire]","© 2026 Legatus · [Company name] · VAT no. [to be added]"],
+  ["Prezzi IVA esclusa","Prices exclude VAT"],
+  /* Testata */
+  ["Per gli uffici che lavorano con posta, ordini e fatture","For offices that run on email, orders and invoices"],
+  ["Il lavoro dell'ufficio,","Your office work,"],
+  ["già pronto.","already done."],
+  ["Legatus legge la posta e la PEC, prepara ordini, risposte e fatture, tiene d'occhio scadenze e magazzino. Tu controlli e confermi.","Legatus reads your email and PEC (certified email), prepares orders, replies and invoices, and keeps an eye on due dates and stock. You check and confirm."],
+  ["Guarda i prezzi","See pricing"],
+  ["14 giorni di prova con attivazione guidata · Windows","14-day trial with guided setup · Windows"],
+  ["La pagina Oggi di Legatus: PEC da leggere, email da leggere subito, prossimi passi, scadenze e ordini da controllare","The Legatus Today page: PEC to read, emails to read right away, next steps, due dates and orders to check"],
+  ["Menu della finestra","Window menu"],
+  ["Apri Oggi","Open Today"],["Apri Da approvare","Open To approve"],["Apri Posta","Open Mail"],["Apri PEC","Open PEC"],
+  ["Apri Conti","Open Accounts"],["Apri Magazzino","Open Warehouse"],["Apri Documenti","Open Documents"],["Apri Azienda","Open Company"],
+  ["Clicca il menu","Click the menu"],
+  ["Tocca per ingrandire","Tap to enlarge"],
+  ["Ingrandisci la schermata","Enlarge the screenshot"],
+  ["Scorri di lato per vedere tutta la schermata.","Swipe sideways to see the whole screen."],
+  ["Chiudi","Close"],
+  ["Ordine letto: 2 righe","Order read: 2 lines"],
+  ["Leone Moda · 20 mt Velluto 55","Leone Moda · 20 m Velvet 55"],
+  ["Risposta pronta","Reply ready"],
+  ["Villa Interni, aspetta il tuo sì","Villa Interni, waiting for your OK"],
+  ["Pagina mostrata nella finestra","Page shown in the window"],
+  ["Oggi","Today"],["Da approvare","To approve"],["Posta","Mail"],["Conti","Accounts"],["Magazzino","Warehouse"],["Documenti","Documents"],
+  ["Tema del programma","App theme"],
+  ["Chiaro","Light"],["Scuro","Dark"],
+  ["Questa è la pagina Oggi, come la vedi aprendo Legatus la mattina.","This is the Today page, as you see it when you open Legatus in the morning."],
+  ["Nessun invio senza la tua conferma","Nothing is sent without your confirmation"],
+  ["Accanto al gestionale che usi già","Alongside the ERP / management software you already use"],
+  ["Attivazione seguita da noi","Setup handled by us"],
+  /* Finestra: descrizioni e note scritte dallo script */
+  ["La pagina Oggi: PEC da leggere, email da leggere subito, prossimi passi, scadenze e ordini da controllare","The Today page: PEC to read, emails to read right away, next steps, due dates and orders to check"],
+  ["Da approvare: la risposta a Villa Interni con la conferma d'ordine in PDF e i dati usati da Legatus","To approve: the reply to Villa Interni with the PDF order confirmation and the data Legatus used"],
+  ["Posta: l'ordine di Leone Moda già letto, con articoli, quantità e cosa fare","Mail: the Leone Moda order already read, with items, quantities and what to do"],
+  ["PEC: un avviso di accertamento letto e spiegato, con cosa fare e la scadenza","PEC: a tax assessment notice read and explained, with what to do and the deadline"],
+  ["Amministrazione, Fatture emesse: la tabella per mese con lo stato di ogni fattura, e a destra quella scelta","Administration, Issued invoices: the table by month with the status of each invoice, and the chosen one on the right"],
+  ["Magazzino, Giacenze: metri per posto, pezza e bagno, con i filtri sotto scorta e promesse ai clienti","Warehouse, Stock: metres by location, roll and dye lot, with filters for below minimum stock and promises to customers"],
+  ["Documenti: gli ordini e i file portati a Legatus, con la bozza pronta","Documents: the orders and files brought into Legatus, with the draft ready"],
+  ["Scheda del cliente Leone Moda vista dal magazzino: come vuole la merce, merce in visione, resi e pezze consegnate","The Leone Moda customer card seen from the warehouse: how they want the goods, goods on approval, returns and rolls delivered"],
+  ["Oggi: quello che conta stamattina, già messo in ordine.","Today: what matters this morning, already in order."],
+  ["Da approvare: niente parte senza il tuo sì, con l'anteprima davanti.","To approve: nothing goes out without your OK, with the preview in front of you."],
+  ["Posta: ogni email già letta, con cosa chiede e cosa fare.","Mail: every email already read, with what it asks and what to do."],
+  ["PEC: le raccomandate lette e spiegate, con la scadenza.","PEC: certified letters read and explained, with the deadline."],
+  ["Conti: fatture, scadenze e contabilità, nello stesso programma.","Accounts: invoices, due dates and bookkeeping, in the same app."],
+  ["Magazzino: pezze, bagni e metri liberi, per chi ci lavora.","Warehouse: rolls, dye lots and free metres, for the people who work there."],
+  ["Documenti: trascini un ordine e Legatus prepara la bozza.","Documents: drag in an order and Legatus prepares the draft."],
+  ["Azienda: ogni cliente in una scheda, vista con gli occhi del tuo lavoro.","Company: every customer on one card, seen through the eyes of your job."],
+  ["Tema scuro, per la sera.","Dark theme, for the evening."],
+  ["Tema Focus, per concentrarti.","Focus theme, to help you concentrate."],
+  /* Giro nel programma */
+  ["Un giro nel programma","A tour of the app"],
+  ["Dalla posta all'ordine confermato, in un posto solo.","From email to confirmed order, in one place."],
+  ["Queste sono schermate vere di Legatus, con un'azienda tessile di prova. Scegli una parte.","These are real Legatus screens, with a sample textile company. Pick a part."],
+  ["Parti del programma","Parts of the app"],
+  ["L'ordine","The order"],["Fatture","Invoices"],["Clienti","Customers"],
+  ["La posta, già letta.","Your email, already read."],
+  ["Legatus divide la casella in Aspettano te, Ordini, Fatture e Avvisi. Per ogni email ti dice cosa chiede e cosa fare.","Legatus sorts your inbox into Waiting for you, Orders, Invoices and Notices. For every email it tells you what it asks and what to do."],
+  ["Riconosce un ordine e ne legge articoli, quantità e prezzi","Recognises an order and reads its items, quantities and prices"],
+  ["Segnala le email sospette, come le «nuove coordinate bancarie»","Flags suspicious emails, like “new bank details”"],
+  ["Gmail, Outlook, posta aziendale e PEC nello stesso programma","Gmail, Outlook, company email and PEC in the same app"],
+  ["Posta di Legatus: a sinistra le email con il loro tipo, al centro l'ordine di Leone Moda già letto con gli articoli, a destra chi scrive","Legatus Mail: on the left the emails with their type, in the centre the Leone Moda order already read with its items, on the right who is writing"],
+  ["L'ordine, già scritto.","The order, already written."],
+  ["Dall'email nasce la scheda dell'ordine con codici e prezzi del tuo listino. Quello che non torna lo vedi subito.","The email becomes an order card with the codes and prices from your price list. Anything that doesn't add up, you see right away."],
+  ["Codici del cliente abbinati ai tuoi articoli, una volta per sempre","Customer codes matched to your items, once and for all"],
+  ["Data mancante o codice sconosciuto: Legatus lo dice, non inventa","Missing date or unknown code: Legatus tells you, it doesn't make things up"],
+  ["Il file pronto da portare nel gestionale, se lo tieni","The file ready to import into your ERP, if you keep one"],
+  ["Scheda dell'ordine di Leone Moda: avvisi su data e codice sconosciuto, righe con codice, quantità e prezzo, e accanto le parole dell'email","The Leone Moda order card: warnings about the date and an unknown code, lines with code, quantity and price, and next to them the words of the email"],
+  ["Tu dai l'ultimo sì.","You give the final OK."],
+  ["Risposte, conferme d'ordine e documenti aspettano in Da approvare, con l'anteprima e i dati che Legatus ha usato.","Replies, order confirmations and documents wait in To approve, with the preview and the data Legatus used."],
+  ["La conferma d'ordine in PDF, già allegata","The PDF order confirmation, already attached"],
+  ["Un prezzo diverso dal listino? Scegli tu quale tenere","A price different from the price list? You choose which one to keep"],
+  ["Approva e invia, oppure Ricordamelo più tardi","Approve and send, or Remind me later"],
+  ["Da approvare: la risposta a Villa Interni con la conferma d'ordine allegata, e a destra i dati usati con un prezzo diverso dal listino","To approve: the reply to Villa Interni with the order confirmation attached, and on the right the data used, with a price different from the price list"],
+  ["Le fatture, a portata di clic.","Invoices, a click away."],
+  ["Fatture emesse e ricevute in una scheda sola. Un clic su una fattura e vedi tutto: righe, incassi, da quale ordine e bolla viene.","Issued and received invoices on a single tab. Click an invoice and you see everything: lines, payments received, and the order and delivery note it comes from."],
+  ["Fattura, da bolle, nota di credito, proforma, in valuta","Invoice, from delivery notes, credit note, pro forma, in foreign currency"],
+  ["Copia PDF al cliente, con la tua firma","PDF copy for the customer, with your signature"],
+  ["Scartata dall'Agenzia? Ti dice perché e come rimandarla","Rejected by the Revenue Agency? It tells you why and how to resend it"],
+  ["La scheda di una fattura emessa: stato consegnata, cliente, totale, righe, incassi e scadenze, da dove viene e PDF","The card of an issued invoice: status delivered, customer, total, lines, payments and due dates, where it comes from and the PDF"],
+  ["Il magazzino, per chi ci lavora.","The warehouse, for the people who work there."],
+  ["Sei schede divise per lavoro: Oggi in magazzino, Articoli, Entrate e uscite, Acquisti, Produzione, Inventario e valore.","Six tabs split by task: Today in the warehouse, Items, Goods in and out, Purchasing, Production, Inventory and value."],
+  ["Pezze, bagni e lotti, con i metri liberi davvero","Rolls, dye lots and batches, with the metres that are really free"],
+  ["Da riordinare: propone fornitore e prezzo del suo listino","To reorder: suggests the supplier and the price from their price list"],
+  ["Il magazziniere lavora dal telefono, senza installare nulla","Warehouse staff work from their phone, with nothing to install"],
+  ["Magazzino di Legatus: le sei schede per lavoro, le tessere ordini dei clienti, in arrivo, dai terzisti, da riordinare, e i movimenti di oggi","Legatus Warehouse: the six task tabs, the tiles for customer orders, incoming, at subcontractors, to reorder, and today's movements"],
+  ["Ogni cliente, in una scheda.","Every customer, on one card."],
+  ["Cosa compra e ogni quanto, i resi, la merce in visione, le pezze consegnate, le telefonate. Ognuno la vede con gli occhi del suo lavoro.","What they buy and how often, returns, goods on approval, rolls delivered, phone calls. Everyone sees it through the eyes of their own job."],
+  ["Tre viste: commerciale, magazzino, amministrazione","Three views: sales, warehouse, administration"],
+  ["«Seguito da»: chi lo segue lo ritrova in Oggi","“Followed by”: whoever looks after the customer finds them in Today"],
+  ["Come vuole la merce: imballo, vettore, orari di scarico","How they want the goods: packaging, carrier, unloading hours"],
+  ["Scheda del cliente Leone Moda vista dal magazzino: come vuole la merce, merce in visione, resi, pezze e lotti consegnati","The Leone Moda customer card seen from the warehouse: how they want the goods, goods on approval, returns, rolls and batches delivered"],
+  ["Scheda del cliente Confezioni Lucia: prossimi passi, soldi da incassare, abitudini e la sua storia","The Confezioni Lucia customer card: next steps, money to collect, habits and its history"],
+  ["Fatture emesse: la fattura 49/2026 scelta si apre a destra, con cliente, data, importo, scadenza e dove si trova","Issued invoices: the chosen invoice 49/2026 opens on the right, with customer, date, amount, due date and where it is"],
+  /* Confronto */
+  ["La stessa email d'ordine","The same order email"],
+  ["Un assistente scrive una risposta. Legatus prepara il lavoro.","An assistant writes a reply. Legatus gets the work ready."],
+  ["Gli assistenti dentro la posta scrivono una bozza gentile. Legatus conosce il tuo listino, i tuoi clienti e il tuo magazzino.","Assistants built into your email write a polite draft. Legatus knows your price list, your customers and your stock."],
+  ["Gli assistenti dentro la posta","Assistants built into email"],
+  ["Una bozza di cortesia","A courtesy draft"],
+  ["Bozza proposta","Suggested draft"],
+  ["Gentile Francesca, grazie per il suo ordine. Le faremo sapere al più presto la disponibilità.","Dear Francesca, thank you for your order. We will let you know about availability as soon as possible."],
+  ["Non conosce il tuo listino né i tuoi codici","Doesn't know your price list or your codes"],
+  ["Non sa quanto hai in magazzino","Doesn't know how much you have in stock"],
+  ["Ordine, conferma e fattura li prepari tu, a mano","You prepare the order, confirmation and invoice yourself, by hand"],
+  ["Il lavoro già pronto","The work already done"],
+  ["L'ordine con codici e prezzi del tuo listino","The order with the codes and prices from your price list"],
+  ["Quanti metri sono liberi e quando arriva il resto","How many metres are free and when the rest arrives"],
+  ["La conferma d'ordine in PDF, già allegata alla risposta","The PDF order confirmation, already attached to the reply"],
+  ["Un tuo sì e la risposta parte; poi bolla e fattura in pochi clic","One OK from you and the reply goes out; then delivery note and invoice in a few clicks"],
+  /* Mazzo Da approvare */
+  ["Provalo qui","Try it here"],
+  ["Legatus fa la sua parte. Tu decidi il resto.","Legatus does its part. You decide the rest."],
+  ["Ogni pratica dice cosa ha già fatto Legatus e cosa tocca a te. Usa la risposta, passala a te o rimandala: è un esempio, non parte niente.","Each item shows what Legatus has already done and what is up to you. Use the reply, take it on yourself or put it off: it's an example, nothing is sent."],
+  ["1 decisione ti aspetta.","1 decision is waiting for you."],
+  ["Hai deciso tutto.","You've decided everything."],
+  ["Esempio dimostrativo","Demo example"],
+  ["Da controllare","To check"],["Alta","High"],
+  ["Ordine settimana 46","Order, week 46"],
+  ["Villa Interni ordina 30 MT di Tweed 22, 5 MT di Poliestere 900 e 120 MT di Seta 300, consegna venerdì.","Villa Interni orders 30 m of Tweed 22, 5 m of Polyester 900 and 120 m of Silk 300, delivery on Friday."],
+  ["Ha letto l'ordine, preparato la conferma in PDF e la risposta. Ha notato un prezzo diverso dal listino.","It read the order and prepared the PDF confirmation and the reply. It noticed a price different from the price list."],
+  ["Scegli il prezzo del Tweed 22 e conferma.","Choose the price for Tweed 22 and confirm."],
+  ["Conferma-ordine-Villa-Interni.pdf","Order-confirmation-Villa-Interni.pdf"],
+  ["Buongiorno,\n\nconfermiamo il vostro ordine: 30 MT Tweed 22, 5 MT Poliestere 900, 120 MT Seta 300. Totale 3.502,70 €. Consegna prevista venerdì.\n\nIn allegato la conferma d'ordine in PDF.\n\nCordiali saluti","Good morning,\n\nWe confirm your order: 30 m Tweed 22, 5 m Polyester 900, 120 m Silk 300. Total €3,502.70. Expected delivery on Friday.\n\nPlease find the PDF order confirmation attached.\n\nKind regards"],
+  ["Ordine di Leone Moda","Order from Leone Moda"],
+  ["Francesca Leone ordina 20 MT di Velluto 55 e 48 MT di un codice che non è nel listino.","Francesca Leone orders 20 m of Velvet 55 and 48 m of a code that isn't in the price list."],
+  ["Ha letto l'ordine e trovato 122 m liberi di Velluto 55. Il codice ZZ-594 non lo conosce: non l'ha inventato.","It read the order and found 122 m of Velvet 55 free. It doesn't know code ZZ-594: it didn't make it up."],
+  ["Chiedi al cliente quale articolo intende con ZZ-594.","Ask the customer which item they mean by ZZ-594."],
+  ["Buongiorno Francesca,\n\ngrazie per l'ordine. I 20 MT di Velluto 55 sono disponibili. Per i 48 MT del codice ZZ-594 ci conferma di quale articolo si tratta? [articolo]\n\nCordiali saluti","Good morning Francesca,\n\nThank you for your order. The 20 m of Velvet 55 are available. For the 48 m of code ZZ-594, could you confirm which item you mean? [item]\n\nKind regards"],
+  ["Sollecito fattura 1088","Reminder for invoice 1088"],
+  ["Filati del Nord sollecita il pagamento della fattura 1088 da 7.098,00 €, in scadenza tra 5 giorni.","Filati del Nord is chasing payment of invoice 1088 for €7,098.00, due in 5 days."],
+  ["Ha riconosciuto un fornitore, trovato la fattura e la scadenza.","It recognised a supplier and found the invoice and its due date."],
+  ["Indica quando paghi: Legatus non lo sa e non lo inventa.","Say when you will pay: Legatus doesn't know and won't make it up."],
+  ["Buongiorno,\n\nabbiamo ricevuto il sollecito per la fattura 1088. Il pagamento di 7.098,00 € sarà disposto il [data].\n\nCordiali saluti","Good morning,\n\nWe have received the reminder for invoice 1088. Payment of €7,098.00 will be made on [date].\n\nKind regards"],
+  ["Fatto da Legatus","Done by Legatus"],["Tocca a te","Your turn"],
+  ["Usa la risposta pronta","Use the ready reply"],["Me ne occupo io","I'll handle it"],["Ricordamelo più tardi","Remind me later"],
+  ["Puoi modificarla","You can edit it"],
+  ["Approva e invia","Approve and send"],["Torna indietro","Go back"],
+  ["Completa le parti tra parentesi quadre: Legatus non inventa i dati che non conosce.","Fill in the parts in square brackets: Legatus doesn't make up data it doesn't know."],
+  ["Risposta approvata. In questo esempio nessuna email è partita.","Reply approved. In this example no email was sent."],
+  ["Spostata nelle tue attività.","Moved to your tasks."],
+  ["Te la riproponiamo più tardi.","We'll bring it back to you later."],
+  ["Nel programma, a questo punto, la tua giornata è in ordine.","In the app, at this point, your day is in order."],
+  ["Ricomincia l'esempio","Restart the example"],
+  /* Amministrazione e magazzino */
+  ["Fatture, conti e magazzino","Invoices, accounts and warehouse"],
+  ["Anche il resto dell'ufficio, nello stesso programma.","The rest of the office too, in the same app."],
+  ["Con Legatus Complete hai Amministrazione e Magazzino accanto alla posta: quello che entra da un'email diventa ordine, bolla, fattura e incasso senza ricopiare niente.","With Legatus Complete you get Administration and Warehouse alongside your email: what comes in by email becomes an order, delivery note, invoice and payment without retyping anything."],
+  ["Copia PDF di una fattura preparata da Legatus, con la firma a mano della persona sotto il totale","PDF copy of an invoice prepared by Legatus, with the person's handwritten signature below the total"],
+  ["La tua firma, già messa","Your signature, already in place"],
+  ["La disegni una volta. Legatus la mette su conferme, proforma, bolle, ordini ai fornitori e copie delle fatture.","You draw it once. Legatus adds it to confirmations, pro formas, delivery notes, purchase orders and invoice copies."],
+  ["Fatture e conti","Invoices and accounts"],
+  ["Nuova fattura","New invoice"],
+  [", da bolle, nota di credito e di debito, proforma anche senza ordine",", from delivery notes, credit and debit notes, pro forma even without an order"],
+  ["Clienti esteri","Foreign customers"],
+  [": fatture in dollari, sterline o franchi, con il controvalore in euro",": invoices in dollars, pounds or francs, with the equivalent in euros"],
+  ["Canoni","Recurring fees"],
+  [": le fatture che si ripetono le prepara Legatus, tu le confermi",": Legatus prepares recurring invoices, you confirm them"],
+  ["Scadenze e incassi","Due dates and payments"],
+  [": chi non ha pagato, i solleciti pronti, le fatture dei fornitori da registrare",": who hasn't paid, reminders ready to go, supplier invoices to record"],
+  ["Contabilità","Bookkeeping"],
+  [": prima nota, IVA, situazione, e le righe da far vedere al commercialista",": cash book, VAT, financial position, and the entries to show your accountant"],
+  ["Magazzino e acquisti","Warehouse and purchasing"],
+  ["Giacenze nel tempo","Stock over time"],
+  [": il giorno in cui un articolo va sotto scorta, prima che succeda",": the day an item will fall below minimum stock, before it happens"],
+  ["Tessile","Textiles"],
+  [": pezze, bagni, greggio e tinto con la loro storia, lo stesso bagno prenotato per un ordine",": rolls, dye lots, greige and dyed goods with their history, the same dye lot reserved for an order"],
+  ["Listini dei fornitori","Supplier price lists"],
+  ["importati da Excel, con il prezzo valido oggi","imported from Excel, with the price valid today"],
+  ["Vendite e rotazione","Sales and turnover"],
+  [": cosa vende, cosa è fermo, confronto con l'anno prima",": what sells, what isn't moving, comparison with the previous year"],
+  ["Terzisti e lavorazioni","Subcontractors and processing"],
+  [": cosa è fuori, da chi, e quando rientra",": what is out, with whom, and when it comes back"],
+  /* Passaggio */
+  ["Porta i tuoi dati. Il primo giorno, non dopo mesi.","Bring your data. On day one, not months later."],
+  ["Legatus ti chiede solo una cosa: il vecchio programma lo tenete accanto o lo lasciate? Poi porta clienti, fornitori, articoli, giacenze, scadenze aperte e lo storico delle fatture, e ti mostra cosa entra prima di scriverlo.","Legatus asks you just one thing: will you keep your old software alongside it, or leave it behind? Then it brings over customers, suppliers, items, stock, open due dates and your invoice history, and shows you what goes in before writing it."],
+  ["Da dove si parte","Where you start from"],
+  ["Fogli Excel","Excel sheets"],["Altri gestionali","Other ERPs"],
+  ["Il foglio Porta i tuoi dati: la domanda se il vecchio programma resta accanto a Legatus o si lascia, con le due strade","The Bring your data sheet: whether the old software stays alongside Legatus or is left behind, with the two paths"],
+  ["Se lo tenete accanto, Legatus prepara i file da importare nel gestionale. Se lo lasciate, porta tutto lo storico.","If you keep it alongside, Legatus prepares the files to import into your ERP. If you leave it, Legatus brings over your entire history."],
+  /* Tecnologie */
+  ["Fatte da noi","Built by us"],
+  ["Cinque idee dentro ogni pagina.","Five ideas inside every page."],
+  ["Lavorano in silenzio e non si vedono. Le abbiamo costruite per il lavoro vero di un ufficio.","They work quietly, out of sight. We built them for the real work of an office."],
+  ["Newsletter, pubblicità e avvisi automatici restano da parte, sempre a portata di mano.","Newsletters, ads and automatic notifications are set aside, always within reach."],
+  ["Vedi prima la posta che conta.","You see the email that matters first."],
+  ["Una scheda viva per ogni cliente: abitudini, ordini, resi, telefonate. Legatus la usa per capire ogni nuova email.","A living profile for every customer: habits, orders, returns, phone calls. Legatus uses it to understand every new email."],
+  ["Più lavori, più ti conosce.","The more you work, the better it knows you."],
+  ["Ogni pratica porta il nome del collega che la segue, in tempo reale.","Every item carries the name of the colleague handling it, in real time."],
+  ["Mai due risposte allo stesso cliente.","Never two replies to the same customer."],
+  ["Legatus prepara tutto, ma email, fatture e documenti partono solo dopo la conferma di una persona.","Legatus prepares everything, but emails, invoices and documents go out only after a person confirms."],
+  ["Niente parte da solo.","Nothing goes out on its own."],
+  ["Porta da Mexal, TeamSystem o dai fogli Excel clienti, fornitori, articoli, giacenze, scadenze aperte e lo storico delle fatture. Ti mostra cosa entra prima di scriverlo, e il vecchio programma puoi tenerlo accanto.","Brings over customers, suppliers, items, stock, open due dates and invoice history from Mexal, TeamSystem or Excel sheets. It shows you what goes in before writing it, and you can keep your old software alongside."],
+  ["Si parte dal primo giorno, con i tuoi dati.","You start on day one, with your own data."],
+  /* Squadra */
+  ["In squadra","As a team"],
+  ["Ognuno vede il suo lavoro.","Everyone sees their own work."],
+  ["L'amministratore decide, area per area, chi non vede, chi guarda, chi lavora e chi conferma. Chi segue un cliente lo ritrova in Oggi.","The administrator decides, area by area, who can't see, who can look, who works and who confirms. Whoever looks after a customer finds them in Today."],
+  ["Non vede","No access"],["Fuori dal menu","Not in the menu"],
+  ["L'area non compare: il magazziniere non vede i conti.","The area doesn't appear: warehouse staff don't see the accounts."],
+  ["Vede","View"],["Si guarda, non si tocca","Look, don't touch"],
+  ["Utile a chi deve solo sapere a che punto è un ordine.","Useful for people who only need to know where an order stands."],
+  ["Lavora","Work"],["Prepara e scrive","Prepares and writes"],
+  ["Ordini, bolle, movimenti: tutto pronto per chi conferma.","Orders, delivery notes, stock movements: all ready for whoever confirms."],
+  ["Conferma","Confirm"],["Emette e invia","Issues and sends"],
+  ["Solo chi ha questo permesso emette fatture e manda documenti.","Only people with this permission issue invoices and send documents."],
+  /* Sicurezza */
+  ["Il controllo resta sempre a te.","You always stay in control."],
+  ["Villa Interni, ordine settimana 46","Villa Interni, order for week 46"],
+  ["Pronta, in attesa","Ready, waiting"],
+  ["Buongiorno, confermiamo il vostro ordine: 30 MT Tweed 22, 5 MT Poliestere 900 e 120 MT Seta 300, per un totale di 3.502,70 €. In allegato la conferma d'ordine in PDF.","Good morning, we confirm your order: 30 m Tweed 22, 5 m Polyester 900 and 120 m Silk 300, for a total of €3,502.70. Please find the PDF order confirmation attached."],
+  ["Con Send Lock nessuna email parte senza questo clic.","With Send Lock no email goes out without this click."],
+  ["Provalo: in questo esempio non parte niente.","Try it: nothing is sent in this example."],
+  ["Inviata da te","Sent by you"],["Confermata","Confirmed"],
+  ["Hai premuto tu: è così per ogni email.","You pressed it: that's how it works for every email."],
+  ["Attento alle truffe","Watch out for scams"],
+  ["Un fornitore che cambia l'IBAN all'improvviso, un mittente che imita un cliente: Legatus lo segnala prima che tu paghi.","A supplier suddenly changing their IBAN, a sender imitating a customer: Legatus flags it before you pay."],
+  ["Posta e documenti restano in azienda","Email and documents stay in your company"],
+  ["Stanno sul computer dove Legatus è installato. In rete passa solo ciò che la squadra condivide.","They stay on the computer where Legatus is installed. Only what the team shares goes over the network."],
+  ["Accessi personali","Personal logins"],
+  ["Ognuno entra con il proprio account e i permessi decisi dall'amministratore. Ogni azione resta nel registro.","Everyone signs in with their own account and the permissions set by the administrator. Every action is kept in the log."],
+  ["Riservatezza","Confidentiality"],
+  ["Niente vendita di dati, niente pubblicità. I dettagli sono nell'","No selling of data, no advertising. The details are in the "],
+  ["informativa privacy","privacy policy"],
+  /* Come si inizia */
+  ["Come si inizia","How to get started"],
+  ["Ti accompagniamo noi.","We walk you through it."],
+  ["La demo","The demo"],
+  ["Ci racconti come lavora il tuo ufficio e ti mostriamo Legatus sui casi che gestisci ogni giorno.","You tell us how your office works and we show you Legatus on the cases you handle every day."],
+  ["L'attivazione","Setup"],
+  ["Colleghiamo la posta, portiamo i tuoi dati dal vecchio programma e prepariamo Legatus per il lavoro di ognuno.","We connect your email, bring your data over from your old software and set Legatus up for each person's work."],
+  ["14 giorni di prova","14-day trial"],
+  ["Lo usate davvero, con tutto il piano Complete. Alla fine decidete voi se continuare.","You use it for real, with the full Complete plan. At the end, you decide whether to continue."],
+  /* Prezzi */
+  ["Due piani. Un prezzo chiaro, a persona.","Two plans. One clear price, per person."],
+  ["Paghi solo le persone che usano Legatus. Intelligenza artificiale e aggiornamenti sono compresi. Prezzi IVA esclusa.","You only pay for the people who use Legatus. Artificial intelligence and updates are included. Prices exclude VAT."],
+  ["Per la posta e i clienti","For email and customers"],
+  ["Posta, PEC, ordini, Da approvare, documenti, clienti e fornitori. Lavora accanto al gestionale che usi già.","Email, PEC, orders, To approve, documents, customers and suppliers. Works alongside the ERP you already use."],
+  ["a persona al mese","per person per month"],
+  ["+ IVA","+ VAT"],
+  ["Gmail, Outlook, posta aziendale e PEC","Gmail, Outlook, company email and PEC"],
+  ["Ordini letti, risposte e conferme in PDF pronte","Orders read, replies and PDF confirmations ready"],
+  ["Lavoro di squadra con permessi per persona","Teamwork with per-person permissions"],
+  ["Amministrazione e Magazzino: l'amministratore li vede coi suoi dati, si usano con Complete","Administration and Warehouse: the administrator sees them with your data, you use them with Complete"],
+  ["Tutto l'ufficio","The whole office"],
+  ["Tutto Essential, più Amministrazione e Magazzino per lavorare: fatture, scadenze, contabilità, giacenze, acquisti e produzione.","Everything in Essential, plus Administration and Warehouse to work in: invoices, due dates, bookkeeping, stock, purchasing and production."],
+  ["Fatture, note, proforma, valuta, canoni, copie firmate","Invoices, credit notes, pro formas, foreign currency, recurring fees, signed copies"],
+  ["Scadenze, incassi, prima nota, IVA","Due dates, payments, cash book, VAT"],
+  ["Magazzino tessile, listini fornitori, terzisti","Textile warehouse, supplier price lists, subcontractors"],
+  ["La prova di 14 giorni è su questo piano","The 14-day trial is on this plan"],
+  ["Quanto spendereste","What you would spend"],
+  ["Piano","Plan"],["Pagamento","Billing"],
+  ["Ogni mese","Monthly"],["Ogni anno","Yearly"],["2 mesi gratis","2 months free"],
+  ["Persone che useranno Legatus","People who will use Legatus"],
+  ["Prezzo a persona","Price per person"],
+  ["Al mese","Per month"],["All'anno","Per year"],
+  ["Due mesi gratis:","Two months free:"],
+  ["Pagando l'anno","Pay yearly and"],
+  ["Attivazione, una volta sola","Setup, one-off"],
+  ["Prima provi, poi decidi.","Try first, then decide."],
+  ["14 giorni con tutto il piano Complete e l'attivazione guidata.","14 days with the full Complete plan and guided setup."],
+  /* Contatti */
+  ["Vediamo insieme se Legatus fa per voi.","Let's see together whether Legatus is right for you."],
+  ["Lasciaci i tuoi riferimenti, oppure chiamaci. Ti mostriamo Legatus sui casi reali del tuo ufficio.","Leave us your details, or call us. We'll show you Legatus on real cases from your office."],
+  ["Risposta entro un giorno lavorativo","Reply within one working day"],
+  ["Demo online di circa 30 minuti","Online demo of about 30 minutes"],
+  ["Nessun impegno, nessuna installazione prima della demo","No commitment, nothing to install before the demo"],
+  ["Legatus è nato in ufficio, tra ordini da confermare e solleciti da rincorrere. Lo proviamo per primi sul lavoro di aziende vere: se una funzione non fa risparmiare tempo, non entra nel programma.","Legatus was born in an office, between orders to confirm and payment reminders to chase. We are the first to test it on the work of real companies: if a feature doesn't save time, it doesn't go into the app."],
+  ["Alessandro ed Edoardo, fondatori di Legatus","Alessandro and Edoardo, founders of Legatus"],
+  ["Chiama Alessandro","Call Alessandro"],["Chiama Edoardo","Call Edoardo"],["Chiama","Call"],
+  ["Scrivi ad Alessandro su WhatsApp","Message Alessandro on WhatsApp"],["Scrivi a Edoardo su WhatsApp","Message Edoardo on WhatsApp"],
+  ["Copia il numero di Alessandro","Copy Alessandro's number"],["Copia il numero di Edoardo","Copy Edoardo's number"],["Copia il numero","Copy the number"],
+  ["Numero copiato","Number copied"],
+  ["Numero selezionato: copialo con Ctrl+C","Number selected: copy it with Ctrl+C"],
+  ["Prenota la tua demo","Book your demo"],
+  ["Scegli giorno e orario: confermiamo noi per email. Servono meno di due minuti.","Choose a day and time: we'll confirm by email. It takes less than two minutes."],
+  ["Nome e cognome","Full name"],["Email di lavoro","Work email"],["Telefono","Phone"],["(facoltativo)","(optional)"],
+  ["Persone in ufficio","People in the office"],
+  ["Da 2 a 5","2 to 5"],["Da 6 a 15","6 to 15"],["Da 16 a 40","16 to 40"],["Oltre 40","Over 40"],
+  ["Gestionale di oggi","Current ERP / management software"],["Un altro","Another one"],["Nessuno, fogli Excel","None, Excel sheets"],
+  ["Quando preferisci la demo?","When would you like the demo?"],["(30 minuti, online)","(30 minutes, online)"],
+  ["Lun","Mon"],["Mar","Tue"],["Mer","Wed"],["Gio","Thu"],["Ven","Fri"],
+  ["Nessun orario scelto: ti proponiamo noi una data.","No time chosen: we'll suggest a date."],
+  ["Ora scegli un orario.","Now choose a time."],
+  ["Hai scelto","You chose"],
+  [". Ti mandiamo la conferma per email.",". We'll send you a confirmation by email."],
+  ["Messaggio","Message"],
+  ["Raccontaci in breve di cosa si occupa il tuo ufficio.","Tell us briefly what your office does."],
+  ["Ho letto l'","I have read the "],
+  ["e acconsento a essere ricontattato.","and agree to be contacted."],
+  ["Trattiamo i tuoi dati solo per ricontattarti.","We use your data only to get back to you."],
+  ["Compila nome, azienda ed email per inviare la richiesta.","Fill in name, company and email to send the request."],
+  ["Controlla l'indirizzo email: sembra incompleto.","Check the email address: it looks incomplete."],
+  ["Per inviare la richiesta conferma di aver letto l'informativa privacy.","To send the request, confirm that you have read the privacy policy."],
+  ["Grazie.","Thank you."],
+  ["Abbiamo preso nota della tua richiesta per","We've noted your request for"],
+  ["Abbiamo preso nota della tua richiesta.","We've noted your request."],
+  ["Ultimo passo: la richiesta è già scritta, mandala su WhatsApp.","Last step: your request is already written, send it on WhatsApp."],
+  ["Manda su WhatsApp","Send on WhatsApp"],
+  ["Preferisci chiamare? Alessandro 366 314 2858 · Edoardo 346 746 5990.","Prefer to call? Alessandro 366 314 2858 · Edoardo 346 746 5990."],
+  /* Domande */
+  ["Devo cambiare gestionale?","Do I have to change my ERP?"],
+  ["No. Legatus lavora accanto al gestionale che usate già e prepara i file da importare. Se invece volete un solo programma, con il piano Complete Legatus porta tutto lo storico dal vecchio gestionale e ne prende il posto.","No. Legatus works alongside the ERP you already use and prepares the files to import. If you would rather have a single program, with the Complete plan Legatus brings over your entire history from the old ERP and takes its place."],
+  ["Funziona con la posta della mia azienda?","Does it work with my company's email?"],
+  ["Sì: Gmail, Outlook e Microsoft 365, la posta aziendale e la PEC, anche più caselle insieme. Nella demo lo verifichiamo sulla vostra configurazione.","Yes: Gmail, Outlook and Microsoft 365, company email and PEC, even several mailboxes together. We check it on your setup during the demo."],
+  ["Legatus risponde da solo ai clienti?","Does Legatus reply to customers on its own?"],
+  ["No. Ogni email, fattura e documento parte solo dopo la conferma di una persona, con l'anteprima davanti.","No. Every email, invoice and document goes out only after a person confirms it, with the preview in front of them."],
+  ["Scrive sul gestionale senza chiedere?","Does it write to the ERP without asking?"],
+  ["No. Prepara ordini e file pronti; cosa entra nel gestionale lo decidete voi.","No. It prepares orders and ready files; you decide what goes into the ERP."],
+  ["Che differenza c'è tra Essential e Complete?","What is the difference between Essential and Complete?"],
+  ["Essential copre posta, PEC, ordini, documenti e clienti. Complete aggiunge Amministrazione e Magazzino per lavorarci: fatture, scadenze, contabilità, giacenze e acquisti. In Essential l'amministratore vede queste due aree con i vostri dati, senza poter scrivere; per lavorarci si passa a Complete, in qualsiasi momento.","Essential covers email, PEC, orders, documents and customers. Complete adds Administration and Warehouse to work in: invoices, due dates, bookkeeping, stock and purchasing. In Essential the administrator sees these two areas with your data, read-only; to work in them you move to Complete, at any time."],
+  ["I prezzi comprendono l'IVA?","Do prices include VAT?"],
+  ["No, sono IVA esclusa. Intelligenza artificiale e aggiornamenti sono compresi nel prezzo a persona.","No, they exclude VAT. Artificial intelligence and updates are included in the price per person."],
+  ["Su quali computer si installa?","Which computers does it install on?"],
+  ["Su Windows. Si aggiorna da solo all'apertura. Il magazziniere può lavorare anche dal telefono, da una pagina che non richiede installazione.","Windows. It updates itself when it opens. Warehouse staff can also work from their phone, on a page that needs no installation."],
+  ["Quanto tempo serve per partire?","How long does it take to get started?"],
+  ["Dopo la demo concordiamo i tempi. Il collegamento della posta e il passaggio dei dati li seguiamo noi, insieme a voi.","We agree on the timing after the demo. We handle connecting your email and moving your data, together with you."],
+  ["Cosa succede al termine della prova?","What happens at the end of the trial?"],
+  ["Decidete voi se continuare e con quale piano. Vi sentiamo prima della scadenza per fare il punto insieme.","You decide whether to continue and with which plan. We'll get in touch before it ends to review things together."],
+  ["Come vengono trattati i dati?","How is data handled?"],
+  ["Con la massima riservatezza. Tutti i dettagli sono nell'","With the utmost confidentiality. All the details are in the "],
+  ["Hai un'altra domanda?","Got another question?"],
+  ["Chiamaci o scrivici su WhatsApp","Call us or message us on WhatsApp"],
+  /* Privacy e policy */
+  ["Torna al sito","Back to the website"],
+  ["Note legali · aggiornata il 9 novembre 2026","Legal notes · updated 9 November 2026"],
+  ["Privacy e policy","Privacy and policy"],
+  ["Come Legatus tratta i dati: quelli di chi visita il sito e quelli delle aziende che usano il programma. Scritta per essere letta, non per nascondere qualcosa.","How Legatus handles data: that of website visitors and that of the companies using the app. Written to be read, not to hide anything."],
+  ["Bozza in revisione.","Draft under review."],
+  ["Le parti","The"],["evidenziate","highlighted"],
+  ["vanno completate con i dati della società e confermate da un legale prima della pubblicazione.","parts must be completed with the company details and confirmed by a lawyer before publication."],
+  ["Indice della pagina privacy","Privacy page contents"],
+  ["Chi tratta i dati","Who processes the data"],["Il sito","The website"],["Intelligenza artificiale","Artificial intelligence"],
+  ["Posta Google","Google mail"],["Lavoro di squadra","Teamwork"],["Fornitori","Providers"],["Per quanto tempo","How long"],
+  ["I tuoi diritti","Your rights"],["Cookie","Cookies"],["Termini in breve","Terms in brief"],
+  ["Legatus è un prodotto di","Legatus is a product of"],["[Ragione sociale]","[Company name]"],[", con sede in",", based at"],
+  ["[indirizzo]","[address]"],[", partita IVA",", VAT number"],["[da inserire]","[to be added]"],
+  ["I ruoli sono due, secondo il regolamento europeo sulla protezione dei dati (GDPR):","There are two roles, under the EU General Data Protection Regulation (GDPR):"],
+  ["Per il sito e per i contatti commerciali","For the website and sales contacts"],
+  ["siamo titolari del trattamento: decidiamo noi come usare i dati che ci lasci.","we are the data controller: we decide how to use the data you leave with us."],
+  ["Per ciò che passa nel programma","For what goes through the app"],
+  ["(email, ordini, clienti dell'azienda che lo usa) il titolare è l'azienda cliente. Noi siamo responsabili del trattamento solo per le parti che transitano dai nostri servizi, e lo regoliamo con un accordo scritto di nomina a responsabile.","(emails, orders, customers of the company using it) the controller is the client company. We are the data processor only for the parts that pass through our services, and this is governed by a written data processing agreement."],
+  ["Il sito non richiede registrazione. Raccogliamo dati solo quando ce li dai tu, chiedendo una dimostrazione o scrivendoci.","The website requires no registration. We collect data only when you give it to us, by requesting a demo or writing to us."],
+  ["Dato","Data"],["Perché","Why"],["Base giuridica","Legal basis"],
+  ["Nome, azienda, email, telefono, gestionale, messaggio","Name, company, email, phone, ERP, message"],
+  ["Risponderti e organizzare la dimostrazione","Replying to you and arranging the demo"],
+  ["Misure precontrattuali su tua richiesta","Pre-contractual measures at your request"],
+  ["Giorno e ora scelti per la chiamata","Day and time chosen for the call"],
+  ["Fissare l'appuntamento","Scheduling the appointment"],
+  ["Dati tecnici di navigazione (indirizzo IP, tipo di browser)","Technical browsing data (IP address, browser type)"],
+  ["Far funzionare il sito e proteggerlo","Running and protecting the website"],
+  ["Legittimo interesse","Legitimate interest"],
+  ["Non usiamo questi dati per pubblicità e non li cediamo. Ti ricontattiamo solo per la richiesta che hai fatto.","We don't use this data for advertising and we don't pass it on. We only contact you about the request you made."],
+  ["Legatus è un programma che si installa sul computer. Lavora sulla posta e sui documenti dell'azienda per preparare risposte, ordini, fatture e promemoria.","Legatus is a program installed on the computer. It works on the company's email and documents to prepare replies, orders, invoices and reminders."],
+  ["Dove stanno i dati","Where the data is kept"],
+  ["Email, allegati e documenti restano","Emails, attachments and documents stay"],["sul computer","on the computer"],["dove Legatus è installato.","where Legatus is installed."],
+  ["Ciò che la squadra lavora insieme (ordini, clienti, scadenze, magazzino, assegnazioni) passa dal servizio di squadra descritto più sotto.","What the team works on together (orders, customers, due dates, warehouse, assignments) goes through the team service described below."],
+  ["Le password e le chiavi di accesso sono custodite nel deposito protetto del sistema operativo, non in file leggibili.","Passwords and access keys are kept in the operating system's protected store, not in readable files."],
+  ["La copia di sicurezza la crea e la conserva l'azienda, dove decide lei.","The company creates and keeps the backup, wherever it chooses."],
+  ["Cosa non fa","What it doesn't do"],
+  ["Non invia email, non emette fatture e non scrive sul gestionale senza la conferma di una persona.","It doesn't send emails, issue invoices or write to the ERP without a person's confirmation."],
+  ["Non legge caselle diverse da quelle che l'azienda collega.","It doesn't read mailboxes other than the ones the company connects."],
+  ["Non usa i dati dell'azienda per altri clienti.","It doesn't use the company's data for other clients."],
+  ["Registro delle azioni","Action log"],
+  ["Ogni azione preparata, confermata o annullata resta in un registro consultabile dall'amministratore. Serve all'azienda per sapere chi ha fatto cosa.","Every action prepared, confirmed or cancelled is kept in a log the administrator can consult. It lets the company know who did what."],
+  ["Per chi ha dipendenti.","For employers."],
+  ["Il registro riguarda il lavoro svolto con Legatus. L'azienda che lo usa informa i propri lavoratori, come per ogni strumento di lavoro, nel rispetto dello Statuto dei lavoratori.","The log covers the work done with Legatus. The company using it informs its employees, as for any work tool, in compliance with the Italian Workers' Statute (Statuto dei lavoratori)."],
+  ["Per riassumere un'email, capire cosa chiede o preparare una bozza, Legatus può inviare il testo di quell'email a un servizio di intelligenza artificiale.","To summarise an email, understand what it asks or prepare a draft, Legatus may send the text of that email to an artificial intelligence service."],
+  ["Cosa viene inviato:","What is sent:"],["il testo necessario alla singola richiesta. Non l'intero archivio.","the text needed for that single request. Not the whole archive."],
+  ["Cosa torna:","What comes back:"],["una proposta. La decisione resta alla persona, che legge, corregge e conferma.","a proposal. The decision stays with the person, who reads, corrects and confirms."],
+  ["Si può limitare:","It can be limited:"],["parte del lavoro può essere fatta da un modello che gira sul computer dell'azienda.","part of the work can be done by a model running on the company's computer."],
+  ["Il registro delle chiamate","The call log"],["annota quando e per quale compito, mai il contenuto delle email.","records when and for which task, never the content of the emails."],
+  ["Uso dei testi per addestrare modelli da parte del fornitore:","Use of the texts by the provider to train models:"],
+  ["[da confermare con il contratto del fornitore]","[to be confirmed with the provider's contract]"],
+  ["Se l'azienda collega una casella Gmail o Google Workspace, Legatus accede alla posta con l'autorizzazione concessa dall'utente nella pagina di Google. L'autorizzazione si revoca in ogni momento dalle impostazioni dell'account Google o dal programma.","If the company connects a Gmail or Google Workspace mailbox, Legatus accesses the email with the authorisation the user grants on Google's page. The authorisation can be revoked at any time from the Google account settings or from the app."],
+  ["L'uso delle informazioni ricevute dalle API di Google rispetta la","The use of information received from Google APIs complies with the"],
+  [", compresi i requisiti di uso limitato. In particolare, i dati della posta:",", including the Limited Use requirements. In particular, email data:"],
+  ["servono solo a offrire le funzioni di Legatus visibili all'utente;","is used only to provide the Legatus features visible to the user;"],
+  ["non vengono ceduti a terzi, se non per fornire quelle funzioni, per obbligo di legge o in caso di operazioni societarie;","is not transferred to third parties, except to provide those features, to comply with the law or in the event of corporate transactions;"],
+  ["non vengono usati per pubblicità;","is not used for advertising;"],
+  ["non vengono letti da persone, salvo consenso dell'utente, ragioni di sicurezza o obblighi di legge.","is not read by humans, except with the user's consent, for security reasons or to comply with the law."],
+  ["Quando più persone usano Legatus insieme, un servizio in rete tiene allineato il lavoro comune: ordini, clienti, scadenze, magazzino, chi si sta occupando di cosa e le impostazioni dell'azienda. Ognuno riceve solo le aree che ha il permesso di vedere.","When several people use Legatus together, an online service keeps the shared work in sync: orders, customers, due dates, warehouse, who is handling what and the company settings. Each person receives only the areas they have permission to see."],
+  ["Dove si trovano i server:","Where the servers are located:"],["[regione da confermare]","[region to be confirmed]"],
+  ["Per far funzionare Legatus ci appoggiamo a poche categorie di fornitori, ognuno vincolato da contratto:","To run Legatus we rely on a few categories of providers, each bound by contract:"],
+  ["servizio di rete per il lavoro di squadra e gli aggiornamenti;","online service for teamwork and updates;"],
+  ["servizio di intelligenza artificiale;","artificial intelligence service;"],
+  ["fornitore della posta scelto dall'azienda (per esempio Google o Microsoft), con cui l'azienda ha già un proprio rapporto.","the email provider chosen by the company (for example Google or Microsoft), with which the company already has its own relationship."],
+  ["L'elenco nominativo, con sede e garanzie per eventuali trasferimenti fuori dall'Unione europea, è a disposizione dei clienti:","The list of providers by name, with their location and the safeguards for any transfers outside the European Union, is available to clients:"],
+  ["[da allegare alla nomina a responsabile]","[to be attached to the data processing agreement]"],
+  ["Richieste dal sito:","Website requests:"],["fino a 24 mesi dall'ultimo contatto, poi le cancelliamo.","up to 24 months from the last contact, then we delete them."],
+  ["Dati nel programma:","Data in the app:"],["li conserva l'azienda sul proprio computer, per il tempo che decide.","kept by the company on its own computer, for as long as it decides."],
+  ["Dati del lavoro di squadra:","Teamwork data:"],["finché lo spazio di squadra è attivo; alla chiusura vengono cancellati entro","as long as the team space is active; on closure it is deleted within"],
+  ["[giorni da definire]","[days to be defined]"],
+  ["Documenti contabili del rapporto con noi","Accounting documents of our relationship with you"],["(fatture): dieci anni, come vuole la legge.","(invoices): ten years, as required by law."],
+  ["Puoi chiederci in ogni momento di sapere quali dati abbiamo su di te, correggerli, cancellarli, limitarne l'uso, riceverli in un formato leggibile o opporti al trattamento. Rispondiamo entro un mese.","You can ask us at any time what data we hold about you, and to correct it, delete it, restrict its use, receive it in a readable format or object to its processing. We reply within one month."],
+  ["Se i tuoi dati sono nel programma di un'azienda che usa Legatus, la richiesta va rivolta a quell'azienda: la aiutiamo noi a rispondere.","If your data is in the app of a company that uses Legatus, the request should go to that company: we help it respond."],
+  ["Se ritieni che qualcosa non vada, puoi rivolgerti al","If you think something is wrong, you can contact the"],
+  ["Garante per la protezione dei dati personali","Italian Data Protection Authority (Garante per la protezione dei dati personali)"],
+  ["Collegamenti cifrati verso posta e servizi in rete.","Encrypted connections to email and online services."],
+  ["Chiavi e password nel deposito protetto del sistema, mai nei file di configurazione o nei registri.","Keys and passwords in the system's protected store, never in configuration files or logs."],
+  ["Conferma umana obbligatoria prima di ogni invio.","Human confirmation required before anything is sent."],
+  ["Permessi per area: l'amministratore decide chi vede, chi lavora e chi conferma.","Permissions by area: the administrator decides who can look, who works and who confirms."],
+  ["In caso di violazione dei dati che riguardi i nostri servizi, avvisiamo l'azienda cliente senza ritardo, perché possa adempiere ai suoi obblighi entro 72 ore.","In the event of a data breach involving our services, we notify the client company without delay, so that it can meet its obligations within 72 hours."],
+  ["Il sito non installa cookie e non usa strumenti di profilazione né pubblicitari. I caratteri tipografici vengono caricati da Google Fonts, che riceve l'indirizzo IP del visitatore.","The website sets no cookies and uses no profiling or advertising tools. Fonts are loaded from Google Fonts, which receives the visitor's IP address."],
+  ["Il sito non installa cookie e non usa strumenti di profilazione né pubblicitari. Usa i caratteri già presenti sul computer di chi visita: nessun servizio di caratteri riceve il suo indirizzo IP.","The website sets no cookies and uses no profiling or advertising tools. It uses the fonts already on the visitor's computer: no font service receives their IP address."],
+  ["[Se si aggiungono statistiche di visita, questa sezione va aggiornata e serve il consenso.]","[If visitor statistics are added, this section must be updated and consent is required.]"],
+  ["Le condizioni complete accompagnano il contratto. Il principio è uno: Legatus prepara, la persona decide.","The full terms come with the contract. The principle is simple: Legatus prepares, the person decides."],
+  ["Le proposte di Legatus, comprese quelle dell'intelligenza artificiale, vanno lette prima di confermarle. Chi conferma risponde di ciò che invia.","Legatus's proposals, including those from artificial intelligence, must be read before they are confirmed. Whoever confirms is responsible for what they send."],
+  ["I documenti fiscali restano di competenza dell'azienda e del suo commercialista.","Tax documents remain the responsibility of the company and its accountant."],
+  ["I prezzi sono quelli pubblicati sul sito al momento dell'acquisto, IVA esclusa.","Prices are those published on the website at the time of purchase, excluding VAT."],
+  ["Per qualsiasi domanda su questa pagina o per esercitare i tuoi diritti:","For any question about this page or to exercise your rights:"],
+  ["[indirizzo da inserire]","[address to be added]"],["Telefono:","Phone:"],
+  ["Se cambiamo questa pagina in modo rilevante lo scriviamo qui in alto, con la data.","If we make significant changes to this page, we'll say so at the top, with the date."],
+  /* Condizioni di servizio e accordo sul trattamento dei dati */
+  ["Condizioni di servizio · Legatus","Terms of service · Legatus"],
+  ["Accordo sul trattamento dei dati · Legatus","Data processing agreement · Legatus"],
+  ["Condizioni di servizio","Terms of service"],
+  ["Trattamento dei dati","Data processing"],
+  ["si completano con i dati della società.","parts are completed with the company details."],
+  ["(email, ordini, clienti dell'azienda che lo usa) il titolare è l'azienda cliente. Noi siamo responsabili del trattamento solo per le parti che transitano dai nostri servizi, come stabilito nell'","(emails, orders, customers of the company using it) the controller is the client company. We are the data processor only for the parts that pass through our services, as set out in the"],
+  ["accordo sul trattamento dei dati","data processing agreement"],
+  ["Chi lo fa:","Who does it:"],
+  ["per prima cosa modelli che girano su Cloudflare (Workers AI); come ultima riserva Groq, negli Stati Uniti.","first of all, models running on Cloudflare (Workers AI); as a last resort, Groq, in the United States."],
+  ["Dove si trovano i dati: il servizio gira su Cloudflare, con i dati del lavoro di squadra tenuti nell'Unione europea.","Where the data is: the service runs on Cloudflare, with teamwork data kept in the European Union."],
+  ["intermediario per l'invio delle fatture al Sistema di Interscambio, solo se l'azienda lo attiva;","an intermediary for sending invoices to the Italian e-invoicing system (Sistema di Interscambio), only if the company turns it on;"],
+  ["L'elenco nominativo, con sede e garanzie per eventuali trasferimenti fuori dall'Unione europea, è nell'","The list of names, with location and safeguards for any transfers outside the European Union, is in the"],
+  ["Il principio è uno: Legatus prepara, la persona decide. Tutti i dettagli sono nelle","The principle is simple: Legatus prepares, the person decides. All the details are in the"],
+  ["condizioni di servizio","terms of service"],
+  ["Le regole tra Legatus e l'azienda che lo usa. Valgono dal primo giorno di prova.","The rules between Legatus and the company using it. They apply from the first day of the trial."],
+  ["Indice delle condizioni di servizio","Terms of service contents"],
+  ["Indice dell'accordo sul trattamento dei dati","Data processing agreement contents"],
+  ["Oggetto","Scope"],
+  ["Prova e attivazione","Trial and setup"],
+  ["Piani e prezzi","Plans and pricing"],
+  ["Fatture e pagamento","Invoices and payment"],
+  ["Durata e disdetta","Term and cancellation"],
+  ["Aggiornamenti","Updates"],
+  ["Cosa spetta al cliente","The client's responsibilities"],
+  ["Servizio e assistenza","Service and support"],
+  ["Responsabilità","Liability"],
+  ["Proprietà del programma","Ownership of the app"],
+  ["I dati del cliente","The client's data"],
+  ["Fine del rapporto","End of the relationship"],
+  ["Modifiche","Changes"],
+  ["Legge e foro","Governing law and jurisdiction"],
+  ["Queste condizioni regolano l'uso di Legatus tra","These terms govern the use of Legatus between"],
+  ["(noi) e l'azienda che lo attiva (il cliente). Legatus è offerto solo a imprese e professionisti, non a consumatori.","(us) and the company that activates it (the client). Legatus is offered only to businesses and professionals, not to consumers."],
+  ["Legatus comprende due parti:","Legatus has two parts:"],
+  ["Il programma per Windows,","The Windows app,"],
+  ["che si installa sui computer del cliente e lavora sulla sua posta e sui suoi documenti.","which is installed on the client's computers and works on its email and documents."],
+  ["Il servizio di squadra,","The team service,"],
+  ["in rete, che tiene allineato il lavoro comune delle persone del cliente e distribuisce gli aggiornamenti.","online, which keeps the shared work of the client's people in sync and delivers updates."],
+  ["Legatus prepara il lavoro: risposte, ordini, documenti, fatture e promemoria. Le decisioni restano alle persone del cliente.","Legatus prepares the work: replies, orders, documents, invoices and reminders. The decisions stay with the client's people."],
+  ["La prova dura 14 giorni per tutta l'azienda, dal primo avvio di Legatus nell'azienda, con tutto Legatus: chi entra dopo usa i giorni che restano. Non obbliga a continuare e non richiede pagamenti.","The trial lasts 14 days for the whole company, from the first time Legatus is launched in the company, with all of Legatus: people who join later use the days left. There is no obligation to continue and no payment is required."],
+  ["Posta, PEC, ordini, documenti, clienti, squadra e lettura del gestionale","Email, certified email (PEC), orders, documents, customers, team and reading your management software"],
+  ["59 € a persona al mese","€59 per person per month"],
+  ["Se alla fine della prova il cliente non sceglie un piano, Legatus passa in sola lettura: i dati restano consultabili, ma non si preparano né si confermano nuove azioni.","If the client does not choose a plan at the end of the trial, Legatus switches to read-only: the data can still be viewed, but no new actions are prepared or confirmed."],
+  ["L'attivazione comprende il collegamento della posta, il passaggio dei dati dal vecchio programma e la preparazione di Legatus per il lavoro di ognuno. La seguiamo noi.","Setup includes connecting email, moving the data from the old software and preparing Legatus for each person's work. We handle it."],
+  ["Quando si fattura l'attivazione:","When setup is invoiced:"],
+  ["[da definire]","[to be defined]"],
+  ["Cosa comprende","What it includes"],
+  ["Prezzo","Price"],
+  ["Posta, PEC, ordini, documenti e clienti","Email, certified email (PEC), orders, documents and customers"],
+  ["50 € a persona al mese","€50 per person per month"],
+  ["Tutto Essential, più Amministrazione e Magazzino","Everything in Essential, plus Administration and Warehouse"],
+  ["125 € a persona al mese","€125 per person per month"],
+  ["Attivazione","Setup"],
+  ["Posta collegata, dati portati dal vecchio programma, Legatus preparato per ognuno","Email connected, data moved from the old software, Legatus prepared for each person"],
+  ["200 € una volta sola","€200 one-off"],
+  ["Tutti i prezzi sono IVA esclusa.","All prices exclude VAT."],
+  ["Si paga per ogni persona che usa Legatus, cioè che ha un accesso attivo nello spazio dell'azienda.","You pay for each person who uses Legatus, that is, who has active access to the company's space."],
+  ["Con il pagamento annuale si pagano 10 mesi su 12: due mesi sono gratis.","With annual billing you pay for 10 months out of 12: two months are free."],
+  ["Il cliente può passare da Essential a Complete in qualsiasi momento.","The client can move from Essential to Complete at any time."],
+  ["Le persone aggiunte si pagano dal mese in cui iniziano a usare Legatus.","People who are added are paid for from the month in which they start using Legatus."],
+  ["I prezzi possono cambiare solo dal rinnovo, con un avviso di","Prices can change only from the renewal, with notice of"],
+  ["giorni di anticipo. Per il periodo già pagato restano quelli concordati.","days in advance. For the period already paid, the agreed prices stay."],
+  ["Emettiamo fattura elettronica all'inizio di ogni periodo: ogni mese o ogni anno, secondo il piano scelto.","We issue an electronic invoice at the start of each period: every month or every year, depending on the plan chosen."],
+  ["Il cliente paga con bonifico. Non serve nessuna carta e non passiamo da piattaforme di pagamento.","The client pays by bank transfer. No card is needed and we do not use payment platforms."],
+  ["Il piano si rinnova da solo per un periodo uguale, salvo disdetta.","The plan renews automatically for the same period, unless cancelled."],
+  ["Il bonifico va fatto entro","The bank transfer must be made within"],
+  ["giorni dalla data della fattura.","days of the invoice date."],
+  ["Se un pagamento non arriva.","If a payment does not arrive."],
+  ["Dopo","After"],
+  ["giorni dalla scadenza mandiamo un avviso scritto. Se il pagamento non arriva entro altri","days from the due date we send a written notice. If payment does not arrive within a further"],
+  ["giorni, Legatus passa in sola lettura: i dati restano visibili ed esportabili, ma non si preparano nuove azioni.","days, Legatus switches to read-only: the data stays visible and can be exported, but no new actions are prepared."],
+  ["Per il solo ritardo i dati non vengono mai cancellati. Appena il pagamento arriva, tutto riprende come prima.","Data is never deleted just because a payment is late. As soon as the payment arrives, everything resumes as before."],
+  ["Il rapporto inizia quando il cliente sceglie un piano e dura un mese o un anno, secondo il piano. Alla fine si rinnova da solo per un periodo uguale.","The relationship starts when the client chooses a plan and lasts one month or one year, depending on the plan. At the end it renews automatically for the same period."],
+  ["Il cliente può dare disdetta per PEC o per email, con","The client can cancel by certified email (PEC) or by email, giving"],
+  ["giorni di preavviso. Vale dalla fine del periodo già pagato, che non si rimborsa.","days' notice. Cancellation takes effect at the end of the period already paid, which is not refunded."],
+  ["Possiamo recedere anche noi, con un preavviso di","We can also withdraw, giving notice of"],
+  [". In questo caso restituiamo la parte già pagata e non usata.",". In this case we refund the part already paid and not used."],
+  ["Possiamo sospendere subito il servizio in caso di uso illecito o di violazione grave di queste condizioni, avvisando il cliente.","We can suspend the service immediately in case of unlawful use or a serious breach of these terms, informing the client."],
+  ["Il programma si aggiorna da solo: gli aggiornamenti arrivano dal servizio di squadra e si installano all'apertura.","The app updates itself: updates come from the team service and are installed when it opens."],
+  ["Gli aggiornamenti correggono errori, migliorano la sicurezza e aggiungono funzioni. Non tolgono senza preavviso le funzioni essenziali del piano pagato.","Updates fix errors, improve security and add features. They do not remove the essential features of the paid plan without notice."],
+  ["Per lavorare in sicurezza serve la versione più recente. Sulle versioni vecchie non garantiamo l'assistenza.","To work safely you need the latest version. We do not guarantee support for old versions."],
+  ["La conferma di una persona.","Confirmation by a person."],
+  ["Ogni invio di email, fattura o documento e ogni scrittura sul gestionale parte solo dopo la conferma di una persona. È una regola del programma e non si disattiva.","Every email, invoice or document sent, and every entry written to the management software, goes ahead only after a person confirms it. This is a rule of the app and cannot be turned off."],
+  ["Fatture, registrazioni, dichiarazioni e ogni altro dato fiscale vanno fatti controllare dal proprio consulente. Legatus li prepara, ma non sostituisce la consulenza fiscale.","Invoices, bookkeeping entries, tax returns and any other tax data must be checked by the client's own adviser. Legatus prepares them, but does not replace tax advice."],
+  ["Il cliente collega solo caselle e dati che ha il diritto di usare, e informa i propri dipendenti sull'uso di Legatus come strumento di lavoro.","The client connects only mailboxes and data it has the right to use, and informs its employees about the use of Legatus as a work tool."],
+  ["Il cliente custodisce gli accessi, decide i permessi delle persone e ci avvisa subito se nota accessi sospetti.","The client keeps its access credentials safe, decides people's permissions and tells us immediately if it notices suspicious access."],
+  ["Il cliente non usa Legatus per comunicazioni illecite o pubblicità non richiesta.","The client does not use Legatus for unlawful communications or unsolicited advertising."],
+  ["Il cliente mette a disposizione computer con Windows e una connessione a internet, e conserva le copie di sicurezza dei dati che restano sui suoi computer.","The client provides Windows computers and an internet connection, and keeps backup copies of the data that stays on its computers."],
+  ["Teniamo attivo il servizio di squadra al meglio delle nostre possibilità. Possono esserci interruzioni per manutenzione, aggiornamenti o problemi dei fornitori di rete. Le manutenzioni programmate le annunciamo quando possibile.","We keep the team service running to the best of our ability. There may be interruptions for maintenance, updates or problems with network providers. We announce planned maintenance whenever possible."],
+  ["Non possiamo garantire che il servizio sia sempre privo di interruzioni o di errori. Quando qualcosa non va, lo sistemiamo il prima possibile.","We cannot guarantee that the service will always be free of interruptions or errors. When something goes wrong, we fix it as soon as possible."],
+  ["L'assistenza risponde per email e per telefono. Rispondiamo entro un giorno lavorativo.","Support is available by email and by phone. We reply within one working day."],
+  ["Orari dell'assistenza:","Support hours:"],
+  ["Rispondiamo sempre dei danni causati da nostro dolo o colpa grave.","We are always liable for damage caused by our wilful misconduct or gross negligence."],
+  ["Negli altri casi la nostra responsabilità complessiva è limitata a quanto il cliente ci ha pagato nei 12 mesi prima del fatto.","In all other cases our total liability is limited to what the client paid us in the 12 months before the event."],
+  ["Non rispondiamo di danni indiretti, come mancati guadagni o occasioni perse, salvo dolo o colpa grave.","We are not liable for indirect damage, such as lost profits or lost opportunities, except in case of wilful misconduct or gross negligence."],
+  ["Non rispondiamo di ciò che il cliente conferma e invia, di dati errati inseriti dal cliente, né di interruzioni dovute a fornitori di rete, di posta o di energia fuori dal nostro controllo.","We are not liable for what the client confirms and sends, for incorrect data entered by the client, or for interruptions caused by network, email or power providers beyond our control."],
+  ["Restano fermi i limiti che la legge non permette di escludere.","Limits that the law does not allow to be excluded remain in force."],
+  ["Il programma, il servizio di squadra e il marchio Legatus appartengono a","The app, the team service and the Legatus trademark belong to"],
+  ["Il cliente riceve un diritto d'uso non esclusivo e non cedibile, per la durata del rapporto e per le persone del suo piano.","The client receives a non-exclusive, non-transferable right of use, for the duration of the relationship and for the people in its plan."],
+  ["Non è permesso copiare, modificare, decodificare o rivendere il programma, salvo i casi ammessi dalla legge.","Copying, modifying, reverse-engineering or reselling the app is not allowed, except where the law permits it."],
+  ["I dati e i documenti del cliente restano del cliente.","The client's data and documents remain the client's."],
+  ["Usiamo i dati del cliente solo per dargli il servizio.","We use the client's data only to provide the service to it."],
+  ["Non li usiamo mai per altri clienti né per pubblicità, e non li vendiamo.","We never use it for other clients or for advertising, and we do not sell it."],
+  ["Email, allegati e documenti restano sui computer del cliente. Dal servizio di squadra passa solo il lavoro comune.","Emails, attachments and documents stay on the client's computers. Only shared work passes through the team service."],
+  ["Per i dati personali che passano dai nostri servizi siamo responsabili del trattamento. Le regole sono nell'","For personal data passing through our services, we are the data processor. The rules are set out in the"],
+  [", che fa parte di queste condizioni.",", which forms part of these terms."],
+  ["Prima della fine il cliente può esportare i suoi dati in formati di uso comune. Se serve, lo aiutiamo noi.","Before the end, the client can export its data in commonly used formats. If needed, we help."],
+  ["Dopo la fine i dati restano disponibili per l'esportazione per","After the end, the data remains available for export for"],
+  ["Poi cancelliamo i dati del cliente dal servizio di squadra entro","We then delete the client's data from the team service within"],
+  ["giorni dalla fine. Teniamo solo ciò che la legge ci obbliga a conservare, come le nostre fatture.","days of the end. We keep only what the law requires us to keep, such as our invoices."],
+  ["I dati sui computer del cliente restano al cliente, che decide se conservarli o cancellarli.","The data on the client's computers stays with the client, who decides whether to keep or delete it."],
+  ["Possiamo aggiornare queste condizioni. Le modifiche le comunichiamo per email con","We may update these terms. We announce changes by email"],
+  ["giorni di anticipo, e valgono dal rinnovo.","days in advance, and they apply from the renewal."],
+  ["Se il cliente non le accetta, può dare disdetta prima del rinnovo, senza costi.","If the client does not accept them, it can cancel before the renewal, at no cost."],
+  ["La data dell'ultimo aggiornamento è scritta in alto.","The date of the last update is shown at the top."],
+  ["Queste condizioni sono regolate dalla legge italiana.","These terms are governed by Italian law."],
+  ["Se una clausola non fosse valida, le altre restano valide.","If a clause is found invalid, the others remain valid."],
+  ["Un accordo scritto e firmato tra le parti prevale su queste condizioni, per i punti che regola.","A written agreement signed by the parties prevails over these terms, for the points it covers."],
+  ["Per ogni controversia è competente in via esclusiva il foro di","Any dispute falls under the exclusive jurisdiction of the court of"],
+  ["[città]","[city]"],
+  ["Per domande su queste condizioni, per la disdetta o per l'assistenza:","For questions about these terms, to cancel, or for support:"],
+  ["PEC:","Certified email (PEC):"],
+  ["Il contratto da firmare riporta queste stesse condizioni.","The contract to be signed contains these same terms."],
+  ["Accordo sul trattamento dei dati","Data processing agreement"],
+  ["Allegato alle condizioni di servizio. È la nomina a responsabile del trattamento prevista dall'articolo 28 del GDPR.","Annex to the terms of service. It is the appointment as data processor required by Article 28 of the GDPR."],
+  ["Chi sono le parti","The parties"],
+  ["Oggetto e durata","Subject matter and duration"],
+  ["Natura e finalità","Nature and purpose"],
+  ["Dati e interessati","Data and data subjects"],
+  ["Obblighi del responsabile","Processor's obligations"],
+  ["Misure di sicurezza","Security measures"],
+  ["Violazioni dei dati","Data breaches"],
+  ["Sub-responsabili","Sub-processors"],
+  ["Trasferimenti fuori dall'UE","Transfers outside the EU"],
+  ["Fine del trattamento","End of processing"],
+  ["Verifiche","Audits"],
+  ["Titolare del trattamento:","Data controller:"],
+  ["l'azienda cliente che attiva Legatus.","the client company that activates Legatus."],
+  ["Responsabile del trattamento:","Data processor:"],
+  ["Questo accordo fa parte delle","This agreement forms part of the"],
+  ["e vale quando il cliente le accetta. Su richiesta lo firmiamo anche come documento separato.","and applies once the client accepts them. On request, we also sign it as a separate document."],
+  ["Il responsabile tratta dati personali per conto del titolare solo per fornire Legatus: il servizio di squadra, gli aggiornamenti, l'intelligenza artificiale e, se il cliente lo attiva, l'invio delle fatture al Sistema di Interscambio.","The processor processes personal data on behalf of the controller only to provide Legatus: the team service, updates, artificial intelligence and, if the client turns it on, sending invoices to the Italian e-invoicing system (Sistema di Interscambio)."],
+  ["Email, allegati e documenti restano sui computer del cliente. Il responsabile li vede solo se il cliente glieli mostra o glieli invia, per esempio durante l'assistenza.","Emails, attachments and documents stay on the client's computers. The processor sees them only if the client shows or sends them, for example during support."],
+  ["L'accordo dura quanto il rapporto regolato dalle condizioni di servizio, più il tempo necessario per restituire e cancellare i dati.","The agreement lasts as long as the relationship governed by the terms of service, plus the time needed to return and delete the data."],
+  ["Trattamento","Processing"],
+  ["Cosa si fa","What is done"],
+  ["Conservare e tenere allineati ordini, clienti, scadenze, magazzino, chi segue cosa e impostazioni","Storing and syncing orders, customers, deadlines, warehouse, who handles what, and settings"],
+  ["Far lavorare insieme le persone del cliente","Letting the client's people work together"],
+  ["Inviare il testo necessario alla singola richiesta e ricevere una proposta","Sending the text needed for the single request and receiving a proposal"],
+  ["Riassumere, capire le richieste, preparare bozze","Summarising, understanding requests, preparing drafts"],
+  ["Invio delle fatture, se attivato","Sending invoices, if turned on"],
+  ["Trasmettere le fatture al Sistema di Interscambio e conservarle a norma","Transmitting invoices to the Sistema di Interscambio and archiving them as required by law"],
+  ["Adempimenti fiscali del cliente","The client's tax obligations"],
+  ["Assistenza","Support"],
+  ["Leggere i dati che il cliente ci mostra o ci invia","Reading the data the client shows or sends us"],
+  ["Risolvere i problemi segnalati","Solving the problems reported"],
+  ["Il responsabile non usa i dati per scopi propri, non li usa per altri clienti né per pubblicità, e non li vende.","The processor does not use the data for its own purposes, does not use it for other clients or for advertising, and does not sell it."],
+  ["Di chi sono i dati","Whose data it is"],
+  ["Dipendenti e collaboratori del cliente che usano Legatus.","The client's employees and staff who use Legatus."],
+  ["Clienti e fornitori del cliente, e le loro persone di riferimento.","The client's customers and suppliers, and their contact people."],
+  ["Altre persone che scrivono al cliente o ricevono le sue email.","Other people who write to the client or receive its emails."],
+  ["Quali dati","What data"],
+  ["Dati di contatto e anagrafici: nome, azienda, email, telefono, indirizzo.","Contact and identity data: name, company, email, phone, address."],
+  ["Dati commerciali e contabili: ordini, documenti, fatture, scadenze, pagamenti, coordinate bancarie.","Commercial and accounting data: orders, documents, invoices, deadlines, payments, bank details."],
+  ["Contenuti delle email e degli allegati, solo nella parte necessaria alla singola richiesta.","Content of emails and attachments, only the part needed for the single request."],
+  ["Dati sull'uso del programma: chi ha fatto cosa e quando, permessi.","Data on use of the app: who did what and when, permissions."],
+  ["Legatus non è pensato per dati sulla salute o altre categorie particolari. Se compaiono in un'email, sono trattati con le stesse misure e solo per la singola richiesta.","Legatus is not designed for health data or other special categories. If they appear in an email, they are handled with the same measures and only for the single request."],
+  ["Istruzioni documentate.","Documented instructions."],
+  ["Tratta i dati solo secondo le istruzioni del titolare: queste condizioni, questo accordo e le scelte fatte nel programma, come caselle collegate, permessi e funzioni attivate. Se un'istruzione gli sembra contraria alla legge, lo segnala subito.","It processes the data only on the controller's instructions: these terms, this agreement and the choices made in the app, such as connected mailboxes, permissions and features turned on. If an instruction seems to it to be against the law, it says so immediately."],
+  ["Riservatezza.","Confidentiality."],
+  ["Le persone autorizzate a trattare i dati sono tenute alla riservatezza e vedono solo ciò che serve.","People authorised to process the data are bound by confidentiality and see only what they need."],
+  ["Sicurezza.","Security."],
+  ["Adotta le misure descritte più sotto.","It applies the measures described below."],
+  ["Assistenza.","Assistance."],
+  ["Aiuta il titolare a rispondere alle richieste delle persone interessate, come accesso, correzione o cancellazione, e negli obblighi su sicurezza, valutazione d'impatto e consultazione del Garante, per la parte che riguarda i suoi servizi.","It helps the controller respond to requests from data subjects, such as access, correction or deletion, and with its obligations on security, impact assessment and consultation of the Data Protection Authority, as far as its services are concerned."],
+  ["Richieste delle autorità.","Requests from authorities."],
+  ["Se un'autorità chiede i dati, avvisa il titolare, salvo che la legge lo vieti.","If an authority requests the data, it informs the controller, unless the law forbids it."],
+  ["Collegamenti cifrati verso il servizio di squadra, la posta e i fornitori.","Encrypted connections to the team service, email and providers."],
+  ["Dati del lavoro di squadra conservati su Cloudflare con giurisdizione dei dati nell'Unione europea.","Teamwork data stored on Cloudflare with data jurisdiction in the European Union."],
+  ["Aziende separate: ogni azienda ha il suo spazio, e ogni persona riceve solo le aree che ha il permesso di vedere.","Separate companies: each company has its own space, and each person receives only the areas they are allowed to see."],
+  ["Password e chiavi nel deposito protetto di Windows, mai nei file di configurazione o nei registri.","Passwords and keys in the protected Windows store, never in configuration files or logs."],
+  ["Registro delle azioni consultabile dall'amministratore. Il registro dell'intelligenza artificiale annota quando e per quale compito, mai il contenuto.","An action log the administrator can consult. The artificial intelligence log records when and for which task, never the content."],
+  ["Conferma di una persona prima di ogni invio e di ogni scrittura.","Confirmation by a person before anything is sent or written."],
+  ["Se scopre una violazione che riguarda i dati del titolare, il responsabile lo avvisa senza ingiustificato ritardo e comunque entro 48 ore, per email e per telefono.","If the processor discovers a breach involving the controller's data, it notifies the controller without undue delay and in any case within 48 hours, by email and by phone."],
+  ["Comunica cosa è successo, quali dati e quali persone riguarda, le conseguenze probabili e le misure prese o proposte. Così il titolare può decidere sulla notifica al Garante entro 72 ore e sull'eventuale comunicazione alle persone interessate.","It reports what happened, which data and which people are involved, the likely consequences and the measures taken or proposed. This lets the controller decide on notifying the Data Protection Authority within 72 hours and on any communication to the people concerned."],
+  ["Il titolare autorizza il responsabile a servirsi dei fornitori qui sotto. A ciascuno il responsabile impone gli stessi obblighi di protezione dei dati di questo accordo, e risponde del loro operato.","The controller authorises the processor to use the providers below. The processor imposes on each of them the same data protection obligations as in this agreement, and is responsible for their work."],
+  ["Fornitore","Provider"],
+  ["Per cosa","What for"],
+  ["Dove","Where"],
+  ["Servizio di squadra, aggiornamenti e intelligenza artificiale, come prima scelta","Team service, updates and artificial intelligence, as first choice"],
+  ["Società con sede negli Stati Uniti. Dati del lavoro di squadra nell'Unione europea. Intelligenza artificiale:","Company based in the United States. Teamwork data in the European Union. Artificial intelligence:"],
+  ["[luogo da confermare]","[location to be confirmed]"],
+  ["Intelligenza artificiale, solo come ultima riserva","Artificial intelligence, only as a last resort"],
+  ["Stati Uniti","United States"],
+  ["Invio delle fatture al Sistema di Interscambio e conservazione a norma, solo se il cliente lo attiva","Sending invoices to the Sistema di Interscambio and legal archiving, only if the client turns it on"],
+  ["Italia","Italy"],
+  ["Il fornitore della posta, come Google, Microsoft o il fornitore della posta aziendale e della PEC, non è un nostro sub-responsabile: il cliente ha già un suo rapporto con lui. Lo stesso vale per le fatture inviate dalla PEC del cliente.","The email provider, such as Google, Microsoft or the provider of the company email and certified email (PEC), is not our sub-processor: the client already has its own relationship with it. The same applies to invoices sent from the client's PEC."],
+  ["Se aggiungiamo o cambiamo un sub-responsabile, avvisiamo il titolare con","If we add or change a sub-processor, we inform the controller"],
+  ["giorni di anticipo. Il titolare può opporsi per motivi legati alla protezione dei dati e, se non troviamo una soluzione, dare disdetta senza penali.","days in advance. The controller can object on data protection grounds and, if we cannot find a solution, cancel without penalties."],
+  ["Elenco firmato, con ragione sociale, sede e garanzie di ogni fornitore:","Signed list, with company name, location and safeguards for each provider:"],
+  ["[da allegare]","[to be attached]"],
+  ["Alcuni fornitori hanno sede negli Stati Uniti. Quando i dati escono dall'Unione europea, il trasferimento è protetto da clausole contrattuali standard o dal Data Privacy Framework, secondo il fornitore.","Some providers are based in the United States. When data leaves the European Union, the transfer is protected by standard contractual clauses or by the Data Privacy Framework, depending on the provider."],
+  ["Verso Groq va solo il testo necessario alla singola richiesta, e solo come ultima riserva.","Only the text needed for the single request goes to Groq, and only as a last resort."],
+  ["Uso dei testi per addestrare modelli da parte dei fornitori:","Use of texts by providers to train models:"],
+  ["Alla fine del rapporto il titolare può esportare i suoi dati, come descritto nelle","At the end of the relationship the controller can export its data, as described in the"],
+  ["Poi il responsabile cancella i dati dal servizio di squadra entro","The processor then deletes the data from the team service within"],
+  ["giorni dalla fine e, su richiesta, lo conferma per iscritto. Conserva solo ciò che la legge impone.","days of the end and, on request, confirms it in writing. It keeps only what the law requires."],
+  ["Fatture già in conservazione a norma:","Invoices already in legal archiving:"],
+  ["[modalità da definire con l'intermediario]","[arrangements to be defined with the intermediary]"],
+  ["Il responsabile mette a disposizione del titolare le informazioni che servono a dimostrare il rispetto di questo accordo.","The processor makes available to the controller the information needed to demonstrate compliance with this agreement."],
+  ["Il titolare può fare verifiche, anche tramite un revisore incaricato e tenuto alla riservatezza, senza accedere ai dati di altri clienti.","The controller can carry out audits, including through an appointed auditor bound by confidentiality, without accessing other clients' data."],
+  ["Le verifiche si concordano con","Audits are arranged with"],
+  ["giorni di preavviso.","days' notice."],
+  ["Per questo accordo, per le richieste delle persone interessate e per le violazioni dei dati:","For this agreement, for requests from data subjects and for data breaches:"]
+  ];
+  var D=Object.create(null);P.forEach(function(p){D[norm(p[0])]=p[1];});
+
+  /* Testi scritti dagli script con numeri, nomi e date */
+  var MON={gen:'Jan',feb:'Feb',mar:'Mar',apr:'Apr',mag:'May',giu:'Jun',lug:'Jul',ago:'Aug',set:'Sep',ott:'Oct',nov:'Nov',dic:'Dec'};
+  var DAY={lun:'Mon',mar:'Tue',mer:'Wed',gio:'Thu',ven:'Fri',sab:'Sat',dom:'Sun'};
+  var NUM='(\\d+(?:\\.\\d{3})*(?:,\\d+)?)',MM='(gen|feb|mar|apr|mag|giu|lug|ago|set|ott|nov|dic)';
+  function eur(s){var dec=(s.split(',')[1]||'').length,v=parseFloat(s.replace(/\./g,'').replace(',','.'));return '€'+v.toLocaleString('en-GB',{minimumFractionDigits:dec,maximumFractionDigits:dec});}
+  var R=[
+    [new RegExp('^'+NUM+' €$'),function(m){return eur(m[1]);}],
+    [/^(\d+) decisioni ti aspettano\.$/,function(m){return m[1]+' decisions are waiting for you.';}],
+    [/^· oggi, (\d{1,2}:\d{2})$/,function(m){return '· today, '+m[1];}],
+    [/^Risposta a (.+)$/,function(m){return 'Reply to '+m[1];}],
+    [new RegExp('^\\+ IVA · pari a '+NUM+' € al mese$'),function(m){return '+ VAT · equal to '+eur(m[1])+' per month';}],
+    [new RegExp('^risparmi '+NUM+' €$'),function(m){return 'save '+eur(m[1]);}],
+    [new RegExp('^(\\d{1,2}) '+MM+'$'),function(m){return m[1]+' '+MON[m[2]];}],
+    [new RegExp('^(lun|mar|mer|gio|ven|sab|dom) (\\d{1,2}) '+MM+' alle (\\d{1,2}:\\d{2})$'),function(m){return DAY[m[1]]+' '+m[2]+' '+MON[m[3]]+' at '+m[4];}],
+    [/^Grazie, (.+)\.$/,function(m){return 'Thank you, '+m[1]+'.';}]
+  ];
+  function one(k){if(k in D)return D[k];for(var i=0;i<R.length;i++){var m=k.match(R[i][0]);if(m)return R[i][1](m);}return null;}
+  function tr(k){var t=one(k);if(t!=null)return t;
+    var parts=k.replace(/([.!?])\s+(?=\S)/g,'$1\u0000').split('\u0000');if(parts.length<2)return null;
+    var out=[];for(var i=0;i<parts.length;i++){var x=one(parts[i]);if(x==null)return null;out.push(x);}return out.join(' ');}
+
+  /* Testi e attributi: si traduce, e l'italiano resta in memoria */
+  var TX=new WeakMap(),AT=new WeakMap(),ATTRS=['alt','aria-label','placeholder','title'];
+  function skip(el){return !el||el.nodeName==='SCRIPT'||el.nodeName==='STYLE'||!!(el.closest&&el.closest('[data-noi18n]'));}
+  function trText(n){
+    var cur=n.data,rec=TX.get(n);if(rec&&cur===rec.en)return;
+    var k=norm(cur);if(!k||!/[A-Za-zÀ-ÿ€]/.test(k))return;
+    var en=tr(k);if(en==null)return;
+    var m=cur.match(/^(\s*)[\s\S]*?(\s*)$/),out=m[1]+(m[2]?en.replace(/\s+$/,''):en)+m[2];
+    TX.set(n,{it:cur,en:out});n.data=out;
+  }
+  function backText(n){var rec=TX.get(n);if(rec&&n.data===rec.en)n.data=rec.it;}
+  function trAttr(el,a){
+    var v=el.getAttribute(a);if(v==null)return;var recs=AT.get(el)||{},rec=recs[a];if(rec&&v===rec.en)return;
+    var en=tr(norm(v));if(en==null)return;recs[a]={it:v,en:en};AT.set(el,recs);el.setAttribute(a,en);
+  }
+  function trEl(el){for(var i=0;i<ATTRS.length;i++)if(el.hasAttribute(ATTRS[i]))trAttr(el,ATTRS[i]);if(el.nodeName==='META'&&el.hasAttribute('content'))trAttr(el,'content');}
+  function backEl(el){var recs=AT.get(el);if(!recs)return;for(var a in recs){if(el.getAttribute(a)===recs[a].en)el.setAttribute(a,recs[a].it);}}
+  function walk(start,onText,onEl){
+    if(start.nodeType===3){if(!skip(start.parentNode))onText(start);return;}
+    if(start.nodeType!==1||skip(start))return;
+    onEl(start);
+    var w=document.createTreeWalker(start,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+      if(n.nodeType===1)return (n.nodeName==='SCRIPT'||n.nodeName==='STYLE'||n.hasAttribute('data-noi18n'))?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT;return NodeFilter.FILTER_ACCEPT;}});
+    for(var n=w.nextNode();n;n=w.nextNode()){if(n.nodeType===3)onText(n);else onEl(n);}
+  }
+  /* Le bozze del mazzo: se nessuno le ha toccate, il testo segue la lingua */
+  function syncDrafts(){document.querySelectorAll('#deck textarea').forEach(function(t){if(!t.dataset.edited)t.value=t.defaultValue;});}
+  document.addEventListener('input',function(e){if(e.target.matches&&e.target.matches('#deck textarea'))e.target.dataset.edited='1';});
+
+  var OPTS={subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:ATTRS.concat(['content'])};
+  var obs=new MutationObserver(function(list){
+    obs.disconnect();
+    list.forEach(function(m){
+      if(m.type==='childList')m.addedNodes.forEach(function(n){walk(n,trText,trEl);});
+      else if(m.type==='characterData'){if(!skip(m.target.parentNode))trText(m.target);}
+      else if(m.type==='attributes'&&!skip(m.target))trAttr(m.target,m.attributeName);
+    });
+    syncDrafts();
+    obs.observe(root,OPTS);
+  });
+
+  function setLang(l,save){
+    lang=l==='en'?'en':'it';root.lang=lang;
+    obs.disconnect();
+    if(lang==='en'){walk(root,trText,trEl);obs.observe(root,OPTS);}else walk(root,backText,backEl);
+    syncDrafts();
+    document.querySelectorAll('[data-lang]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===lang?'true':'false');});
+    if(save){try{localStorage.setItem(KEY,lang);}catch(e){}}
+    window.dispatchEvent(new Event('resize'));
+  }
+  window.legatusLang=function(){return lang;};
+
+  document.querySelectorAll('[data-lang]').forEach(function(b){b.addEventListener('click',function(){
+    if(/^#(en|it)$/i.test(location.hash)){try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}}
+    setLang(b.dataset.lang,true);
+  });});
+  window.addEventListener('hashchange',function(){var h=location.hash.toLowerCase();if(h==='#en'||h==='#it')setLang(h.slice(1),true);});
+
+  var start=null,h=location.hash.toLowerCase();
+  if(h==='#en'||h==='#it')start=h.slice(1);
+  if(!start){try{start=localStorage.getItem(KEY);}catch(e){}}
+  if(start!=='en'&&start!=='it'){var nl=String(navigator.language||'it').toLowerCase();start=nl.indexOf('it')===0?'it':'en';}
+  if(start==='en')setLang('en',h==='#en');else{root.lang='it';}
+})();
+</script>
+
+</body></html>
