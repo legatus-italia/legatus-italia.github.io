@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8">
+<title>Legatus</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;500;700;800&family=Archivo+Narrow:wght@500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#06142A}
+body{font-family:Archivo,sans-serif;color:#F4F1EA;display:flex;align-items:center;justify-content:center}
+.stage{position:relative;width:1200px;height:627px;overflow:hidden;
+ background:radial-gradient(ellipse 60% 70% at 68% 55%,#173A6E 0%,#0B1F3B 45%,#06142A 100%)}
+/* floor */
+.floor{position:absolute;left:-20%;right:-20%;bottom:-140px;height:520px;transform:perspective(700px) rotateX(72deg);transform-origin:50% 100%;
+ background-image:linear-gradient(rgba(127,168,255,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(127,168,255,.18) 1px,transparent 1px);
+ background-size:56px 56px;-webkit-mask-image:linear-gradient(to top,#000 10%,transparent 85%);mask-image:linear-gradient(to top,#000 10%,transparent 85%)}
+.scene{position:absolute;left:470px;top:40px;width:700px;height:560px;perspective:1300px}
+.world{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(14deg) rotateY(-24deg)}
+.card{position:absolute;width:232px;padding:16px 18px;border-radius:14px;background:rgba(244,241,234,.07);
+ border:1px solid rgba(127,168,255,.35);backdrop-filter:blur(2px);box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.tag{display:inline-block;font:600 12px 'Archivo Narrow';letter-spacing:.14em;padding:4px 8px;border-radius:6px;background:#1F6BFF;color:#fff}
+.t{font:700 17px Archivo;margin-top:10px;color:#F4F1EA}
+.s{font:300 13px Archivo;margin-top:4px;color:#AFC3E6}
+.line{height:7px;border-radius:4px;background:rgba(244,241,234,.16);margin-top:9px}
+.c1{left:0;top:40px;transform:translateZ(-140px) rotateZ(-7deg)}
+.c2{left:30px;top:205px;transform:translateZ(-40px) rotateZ(3deg)}
+.c3{left:10px;top:370px;transform:translateZ(-160px) rotateZ(-3deg)}
+.c3 .tag{background:#7FA8FF;color:#0B1F3B}
+.c2 .tag{background:#F4F1EA;color:#0B1F3B}
+/* core */
+.core{position:absolute;left:300px;top:205px;width:130px;height:130px;transform:translateZ(40px);border-radius:30px;
+ background:linear-gradient(145deg,#1F6BFF,#0E3E9E);box-shadow:0 0 0 1px rgba(255,255,255,.2),0 0 80px rgba(31,107,255,.75),0 40px 70px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center}
+.core svg{width:78px;height:78px}
+.ring{position:absolute;left:265px;top:170px;width:200px;height:200px;border-radius:50%;border:1px dashed rgba(127,168,255,.45);transform:translateZ(0) rotateX(70deg)}
+/* result */
+.res{position:absolute;left:470px;top:150px;width:250px;padding:18px 20px;border-radius:16px;background:#F4F1EA;color:#0B1F3B;transform:translateZ(120px) rotateZ(2deg);
+ box-shadow:0 50px 90px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.5)}
+.res .k{font:600 12px 'Archivo Narrow';letter-spacing:.14em;color:#1F6BFF}
+.res .h{font:800 19px Archivo;margin-top:8px;line-height:1.15}
+.res .line{background:rgba(11,31,59,.12)}
+.btns{display:flex;gap:8px;margin-top:16px}
+.b{font:700 13px Archivo;padding:9px 14px;border-radius:999px}
+.b1{background:#1F6BFF;color:#fff;box-shadow:0 8px 20px rgba(31,107,255,.45)}
+.b2{border:1px solid rgba(11,31,59,.25)}
+svg.paths{position:absolute;inset:0;overflow:visible;transform:translateZ(-60px)}
+/* text */
+.copy{position:absolute;left:64px;top:0;bottom:0;width:470px;display:flex;flex-direction:column;justify-content:center}
+.brand{display:flex;align-items:center;gap:12px;font:500 15px Archivo;letter-spacing:.42em}
+.brand svg{width:30px;height:30px}
+h1{font:300 54px/1.02 Archivo;letter-spacing:-.02em;margin-top:30px}
+h1 b{font-weight:800}
+h1 i{font-style:normal;color:#7FA8FF}
+.sub{font:400 18px/1.45 Archivo;color:#C9D6EE;margin-top:22px;max-width:390px}
+.foot{position:absolute;left:64px;bottom:34px;font:600 13px 'Archivo Narrow';letter-spacing:.16em;color:#7FA8FF}
+</style></head>
+<body><div class="stage">
+<div class="floor"></div>
+<svg width="0" height="0" style="position:absolute"><symbol id="lg" viewBox="0 0 100 100"><path fill="#FFFFFF" d="M33.7 7.9 L17.3 20.8 L17.3 80.6 Q17.3 92 28.6 92 L57 92 L69.2 79.1 L37.2 79.1 Q33.7 79.1 33.7 75.6 Z"/><path fill="#7FA8FF" d="M57.5 43.2 L82.7 43.2 L82.7 65.3 L72.1 76 L72.1 54.5 L46.5 54.5 Z"/></symbol></svg>
+<div class="copy">
+ <div class="brand"><svg><use href="#lg"/></svg>LEGATUS</div>
+ <h1><b>Tre messaggi</b> in arrivo.<br>Una bozza pronta.<br><i>Il sì è tuo.</i></h1>
+ <p class="sub">Legatus legge email, PEC e ordini in PDF e prepara conferme e risposte. Non invia niente senza una persona.</p>
+</div>
+<div class="foot">LEGATUS-ITALIA.GITHUB.IO</div>
+<div class="scene"><div class="world">
+ <svg class="paths" viewBox="0 0 700 560"><g fill="none" stroke="#7FA8FF" stroke-width="2" stroke-dasharray="3 7" opacity=".8">
+  <path d="M240 90 C 300 110, 310 200, 350 250"/><path d="M262 262 C 300 262, 320 268, 340 270"/><path d="M250 420 C 310 410, 320 320, 352 292"/>
+  <path d="M440 268 C 470 262, 480 240, 500 230"/></g></svg>
+ <div class="card c1"><span class="tag">PEC</span><div class="t">Ordine n. 4127</div><div class="s">da Ferramenta Rossi · 08:12</div><div class="line" style="width:90%"></div><div class="line" style="width:60%"></div></div>
+ <div class="card c2"><span class="tag">EMAIL</span><div class="t">Richiesta preventivo</div><div class="s">3 articoli · consegna venerdì</div><div class="line" style="width:80%"></div><div class="line" style="width:70%"></div></div>
+ <div class="card c3"><span class="tag">PDF</span><div class="t">DDT fornitore</div><div class="s">12 righe da controllare</div><div class="line" style="width:85%"></div><div class="line" style="width:50%"></div></div>
+ <div class="ring"></div>
+ <div class="core"><svg><use href="#lg"/></svg></div>
+ <div class="res"><div class="k">BOZZA PRONTA</div><div class="h">Conferma d'ordine<br>n. 4127</div><div class="line" style="width:95%"></div><div class="line" style="width:75%"></div><div class="line" style="width:55%"></div>
+  <div class="btns"><span class="b b1">Approva</span><span class="b b2">Modifica</span></div></div>
+</div></div>
+</div></body></html>
