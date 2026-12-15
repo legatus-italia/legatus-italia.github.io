@@ -5,14 +5,14 @@
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:100%;height:100%;background:#1a1a1a;overflow:hidden}
 body{display:flex;align-items:center;justify-content:center}
-.stage{position:relative;width:1200px;height:627px;overflow:hidden;background:#E9E2D3}
-canvas{position:absolute;inset:0;width:1200px!important;height:627px!important}
-.copy{position:absolute;left:72px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;color:#16181D;pointer-events:none}
+.stage{position:relative;width:100vw;height:100vh;overflow:hidden;background:#E9E2D3}
+canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
+.copy{position:absolute;left:9vw;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;color:#16181D;pointer-events:none}
 .brand{font:600 13px 'IBM Plex Mono';letter-spacing:.32em;color:#16181D}
 h1{font:400 76px/.98 Archivo;letter-spacing:-.035em;margin-top:22px}
 h1 b{font-weight:800;display:block}
 .sub{font:400 15px/1.45 'IBM Plex Mono';margin-top:26px;color:#4A4A48;max-width:300px}
-.foot{position:absolute;left:72px;bottom:34px;font:600 12px 'IBM Plex Mono';letter-spacing:.14em;color:#6B665C}
+.foot{position:absolute;left:9vw;bottom:34px;font:600 12px 'IBM Plex Mono';letter-spacing:.14em;color:#6B665C}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head><body><div class="stage" id="st">
@@ -23,7 +23,7 @@ h1 b{font-weight:800;display:block}
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 await Promise.all([document.fonts.load('600 30px "IBM Plex Mono"'),document.fonts.load('800 40px Archivo')]);
-const W=1200,H=627, st=document.getElementById('st');
+const W=innerWidth,H=innerHeight, st=document.getElementById('st');
 const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
 r.setPixelRatio(2); r.setSize(W,H); r.toneMapping=THREE.ACESFilmicToneMapping; r.toneMappingExposure=0.92;
 r.outputColorSpace=THREE.SRGBColorSpace;
@@ -73,11 +73,11 @@ top.position.set(4.55,0.2,0.05); top.rotation.y=-0.1; sc.add(top);
 
 // ink mark: "SÌ" stamped inside the box
 function ink(){const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');
- g.translate(256,256);g.rotate(-0.12);g.strokeStyle='#1F4FD8';g.fillStyle='#1F4FD8';g.lineWidth=16;
+ g.translate(256,256);g.rotate(-0.12);g.strokeStyle='#1F4FD8';g.fillStyle='#1F4FD8';g.lineWidth=20;
  g.beginPath();g.roundRect(-200,-150,400,300,26);g.stroke();
  g.font='800 190px Archivo';g.textAlign='center';g.textBaseline='middle';g.fillText('SÌ',0,10);
  g.setTransform(1,0,0,1,0,0);const d=g.getImageData(0,0,512,512);
- for(let i=3;i<d.data.length;i+=4){if(d.data[i]>0){const n=Math.random();d.data[i]=n<0.12?0:d.data[i]*(0.65+n*0.35);}}g.putImageData(d,0,0);
+ for(let i=3;i<d.data.length;i+=4){if(d.data[i]>0){const n=Math.random();d.data[i]=n<0.12?0:d.data[i]*(0.8+n*0.2);}}g.putImageData(d,0,0);
  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}
 const mark=new THREE.Mesh(new THREE.PlaneGeometry(0.95,0.95),new THREE.MeshStandardMaterial({map:ink(),transparent:true,roughness:0.9,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2}));
 mark.rotation.x=-Math.PI/2; mark.position.set(0.64,0.012,0.75); top.add(mark);
@@ -101,7 +101,7 @@ function env(){const c=grain(800,520,'#DCCFB6',8);const g=c.getContext('2d');g.s
  g.fillStyle='#16181D';g.font='600 34px "IBM Plex Mono"';g.fillText('PEC',470,420);g.font='400 26px "IBM Plex Mono"';g.fillStyle='#55534E';g.fillText('ricevuta 08:42',470,462);
  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}
 const envM=new THREE.Mesh(new THREE.BoxGeometry(2.1,0.02,1.36),[plain,plain,new THREE.MeshStandardMaterial({map:env(),roughness:0.9}),plain,plain,plain]);
-envM.position.set(2.75,0.012,1.55); envM.rotation.y=0.22; envM.castShadow=true; envM.receiveShadow=true; sc.add(envM);
+envM.position.set(3.35,0.012,2.0); envM.rotation.y=0.3; envM.castShadow=true; envM.receiveShadow=true; sc.add(envM);
 
 // pencil
 const pencil=new THREE.Group();
