@@ -151,7 +151,7 @@ const sun=new THREE.DirectionalLight('#FFEBD0',3.0); sun.position.set(-6,10,-3);
 sun.shadow.mapSize.set(2048,2048); sun.shadow.radius=5; sun.shadow.blurSamples=16; sun.shadow.bias=-0.0006;
 Object.assign(sun.shadow.camera,{left:-4,right:12,top:8,bottom:-8,near:1,far:40}); sc.add(sun);
 // telaio finestra fuori campo: ombre lunghe sulla scrivania
-const inv=new THREE.MeshBasicMaterial({color:'#000'});
+const inv=new THREE.MeshBasicMaterial({colorWrite:false,depthWrite:false});
 [[-1.6,0.16],[1.9,0.1]].forEach(([o,w])=>{const b=new THREE.Mesh(new THREE.BoxGeometry(w,0.05,30),inv);b.position.set(-2.2+o,7.2,-1.1);b.rotation.y=0.55;b.castShadow=true;sc.add(b);});
 // macchie sulla scrivania
 {const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');g.strokeStyle='rgba(110,72,30,.3)';g.lineWidth=9;g.beginPath();g.ellipse(256,256,150,146,0.2,0.2,5.6);g.stroke();g.strokeStyle='rgba(110,72,30,.12)';g.lineWidth=22;g.beginPath();g.ellipse(258,258,140,136,0.2,2,5);g.stroke();
