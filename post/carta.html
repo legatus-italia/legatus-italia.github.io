@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><title>Legatus</title><meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;background:#E9E2D3;overflow:hidden}
+body{display:flex;align-items:center;justify-content:center}
+.stage{position:relative;width:1200px;height:627px;overflow:hidden;background:#E9E2D3}
+canvas{position:absolute;inset:0;width:1200px!important;height:627px!important}
+.copy{position:absolute;left:72px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;color:#16181D;pointer-events:none}
+.brand{font:600 13px 'IBM Plex Mono';letter-spacing:.32em;color:#16181D}
+h1{font:400 76px/.98 Archivo;letter-spacing:-.035em;margin-top:22px}
+h1 b{font-weight:800;display:block}
+.sub{font:400 15px/1.45 'IBM Plex Mono';margin-top:26px;color:#4A4A48;max-width:300px}
+.foot{position:absolute;left:72px;bottom:34px;font:600 12px 'IBM Plex Mono';letter-spacing:.14em;color:#6B665C}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body><div class="stage" id="st">
+<div class="copy"><div class="brand">LEGATUS</div><h1><b>Il sì</b>resta tuo.</h1><div class="sub">Legge email, PEC e ordini.<br>Prepara la bozza.<br>Il timbro lo metti tu.</div></div>
+<div class="foot">LEGATUS-ITALIA.GITHUB.IO</div>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+await Promise.all([document.fonts.load('600 30px "IBM Plex Mono"'),document.fonts.load('800 40px Archivo')]);
+const W=1200,H=627, st=document.getElementById('st');
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+r.setPixelRatio(2); r.setSize(W,H); r.toneMapping=THREE.ACESFilmicToneMapping; r.toneMappingExposure=1.0;
+r.outputColorSpace=THREE.SRGBColorSpace;
+r.shadowMap.enabled=true; r.shadowMap.type=THREE.PCFSoftShadowMap; st.prepend(r.domElement);
+const BG='#E9E2D3';
+const sc=new THREE.Scene(); sc.background=new THREE.Color(BG);
+const pm=new THREE.PMREMGenerator(r); sc.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+const cam=new THREE.PerspectiveCamera(26,W/H,0.1,100); cam.position.set(3.2,9.5,8.6); cam.lookAt(3.6,0,0.2);
+
+// desk surface with subtle paper grain
+function grain(w,h,base,amt){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.fillStyle=base;g.fillRect(0,0,w,h);
+ const d=g.getImageData(0,0,w,h);for(let i=0;i<d.data.length;i+=4){const n=(Math.random()-.5)*amt;d.data[i]+=n;d.data[i+1]+=n;d.data[i+2]+=n;}g.putImageData(d,0,0);return c;}
+const deskT=new THREE.CanvasTexture(grain(512,512,BG,10)); deskT.colorSpace=THREE.SRGBColorSpace; deskT.wrapS=deskT.wrapT=THREE.RepeatWrapping; deskT.repeat.set(6,6);
+const desk=new THREE.Mesh(new THREE.PlaneGeometry(80,80),new THREE.MeshStandardMaterial({map:deskT,roughness:0.95}));
+desk.rotation.x=-Math.PI/2; desk.receiveShadow=true; sc.add(desk);
+
+// order sheet texture
+function sheet(kind){const c=grain(1240,1754,'#FBF9F4',6);const g=c.getContext('2d');
+ g.fillStyle='#16181D';g.font='600 46px "IBM Plex Mono"';g.fillText(kind,90,150);
+ g.font='400 28px "IBM Plex Mono"';g.fillStyle='#55534E';
+ g.fillText('N. 0418   ·   del 15/12',90,205);
+ g.fillRect(90,250,1060,3);
+ const rows=[['ART.','DESCRIZIONE','Q.TÀ'],['10-221','Cavo FG16 3G2,5','200 m'],['10-307','Interruttore magn. 2P 16A','24 pz'],['11-045','Scatola derivaz. IP55','60 pz'],['11-112','Morsetti 4 mm²','500 pz'],['12-090','Canalina 40x25','80 m'],['12-131','Tasselli 8 mm','1000 pz']];
+ rows.forEach((rw,i)=>{const y=330+i*84;g.font=(i?'400':'600')+' 30px "IBM Plex Mono"';g.fillStyle=i?'#2A2A28':'#16181D';
+  g.fillText(rw[0],90,y);g.fillText(rw[1],300,y);g.fillText(rw[2],960,y);if(i){g.fillStyle='rgba(0,0,0,.08)';g.fillRect(90,y+26,1060,2);}});
+ g.fillStyle='#55534E';g.font='400 28px "IBM Plex Mono"';
+ g.fillText('Consegna: entro venerdì',90,1000);g.fillText('Bozza di conferma pronta.',90,1050);
+ g.strokeStyle='rgba(0,0,0,.35)';g.lineWidth=2;g.setLineDash([10,8]);g.strokeRect(760,1180,390,300);g.setLineDash([]);
+ g.fillText('approvazione',800,1530);
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=16;return t;}
+
+const PW=2.48,PH=3.508; // A4 scaled
+const plain=new THREE.MeshStandardMaterial({map:new THREE.CanvasTexture(grain(256,256,'#F6F3EC',8)),roughness:0.9});
+plain.map.colorSpace=THREE.SRGBColorSpace;
+// stack of sheets below
+const stack=new THREE.Group(); sc.add(stack);
+for(let i=0;i<14;i++){const m=new THREE.Mesh(new THREE.BoxGeometry(PW,0.012,PH),[plain,plain,plain,plain,plain,plain]);
+ m.position.set((Math.random()-.5)*0.08,0.006+i*0.013,(Math.random()-.5)*0.08);m.rotation.y=(Math.random()-.5)*0.05;m.castShadow=true;m.receiveShadow=true;stack.add(m);}
+stack.position.set(4.6,0,0.1); stack.rotation.y=-0.18;
+
+// top sheet: order with ink stamp, slightly curled corner
+function curled(tex){const g=new THREE.PlaneGeometry(PW,PH,40,56);g.rotateX(-Math.PI/2);const p=g.attributes.position;
+ for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i);const u=(x+PW/2)/PW,v=(z+PH/2)/PH;const k=Math.max(0,u+v-1.45);p.setY(i,k*k*0.55+Math.sin(u*3.1)*0.008);}
+ g.computeVertexNormals();return new THREE.Mesh(g,new THREE.MeshStandardMaterial({map:tex,roughness:0.85,side:THREE.DoubleSide}));}
+const top=curled(sheet('ORDINE D\'ACQUISTO')); top.castShadow=true; top.receiveShadow=true;
+top.position.set(4.55,0.2,0.05); top.rotation.y=-0.1; sc.add(top);
+
+// ink mark: "SÌ" stamped inside the box
+function ink(){const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');
+ g.translate(256,256);g.rotate(-0.12);g.strokeStyle='#1F4FD8';g.fillStyle='#1F4FD8';g.lineWidth=16;
+ g.beginPath();g.roundRect(-200,-150,400,300,26);g.stroke();
+ g.font='800 190px Archivo';g.textAlign='center';g.textBaseline='middle';g.fillText('SÌ',0,10);
+ g.setTransform(1,0,0,1,0,0);const d=g.getImageData(0,0,512,512);
+ for(let i=3;i<d.data.length;i+=4){if(d.data[i]>0){const n=Math.random();d.data[i]=n<0.12?0:d.data[i]*(0.65+n*0.35);}}g.putImageData(d,0,0);
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}
+const mark=new THREE.Mesh(new THREE.PlaneGeometry(0.95,0.95),new THREE.MeshStandardMaterial({map:ink(),transparent:true,roughness:0.9,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2}));
+mark.rotation.x=-Math.PI/2; mark.position.set(0.64,0.012,0.75); top.add(mark);
+
+// rubber stamp: wooden handle + base, logo on top
+const wood=new THREE.MeshStandardMaterial({color:'#8A5A35',roughness:0.55});
+const rubber=new THREE.MeshStandardMaterial({color:'#1B1C20',roughness:0.8});
+const metal=new THREE.MeshStandardMaterial({color:'#B9B4AA',metalness:0.9,roughness:0.35});
+const stamp=new THREE.Group();
+const base=new THREE.Mesh(new THREE.BoxGeometry(1.15,0.32,0.9),wood); base.position.y=0.22;
+const pad=new THREE.Mesh(new THREE.BoxGeometry(1.08,0.06,0.84),rubber); pad.position.y=0.03;
+const neck=new THREE.Mesh(new THREE.CylinderGeometry(0.13,0.2,0.55,32),wood); neck.position.y=0.65;
+const knob=new THREE.Mesh(new THREE.SphereGeometry(0.34,40,28),wood); knob.scale.set(1,0.82,1); knob.position.y=1.1;
+const ring=new THREE.Mesh(new THREE.TorusGeometry(0.2,0.025,12,40),metal); ring.rotation.x=Math.PI/2; ring.position.y=0.4;
+[base,pad,neck,knob,ring].forEach(m=>{m.castShadow=true;m.receiveShadow=true;stamp.add(m)});
+stamp.position.set(6.55,0,-0.45); stamp.rotation.y=0.5; sc.add(stamp);
+
+// envelope + small PEC slip on the left of the stack
+function env(){const c=grain(800,520,'#DCCFB6',8);const g=c.getContext('2d');g.strokeStyle='rgba(60,45,20,.28)';g.lineWidth=3;
+ g.beginPath();g.moveTo(0,0);g.lineTo(400,280);g.lineTo(800,0);g.stroke();
+ g.fillStyle='#16181D';g.font='600 34px "IBM Plex Mono"';g.fillText('PEC',470,420);g.font='400 26px "IBM Plex Mono"';g.fillStyle='#55534E';g.fillText('ricevuta 08:42',470,462);
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}
+const envM=new THREE.Mesh(new THREE.BoxGeometry(2.1,0.02,1.36),[plain,plain,new THREE.MeshStandardMaterial({map:env(),roughness:0.9}),plain,plain,plain]);
+envM.position.set(2.75,0.012,1.55); envM.rotation.y=0.22; envM.castShadow=true; envM.receiveShadow=true; sc.add(envM);
+
+// pencil
+const pencil=new THREE.Group();
+const bodyP=new THREE.Mesh(new THREE.CylinderGeometry(0.055,0.055,2.2,6),new THREE.MeshStandardMaterial({color:'#2C3E66',roughness:0.5}));
+const tipW=new THREE.Mesh(new THREE.ConeGeometry(0.055,0.22,6),new THREE.MeshStandardMaterial({color:'#D9B88A',roughness:0.8}));tipW.position.y=1.21;
+const tipL=new THREE.Mesh(new THREE.ConeGeometry(0.018,0.07,6),new THREE.MeshStandardMaterial({color:'#222',roughness:0.6}));tipL.position.y=1.33;
+[bodyP,tipW,tipL].forEach(m=>{m.castShadow=true;pencil.add(m)});
+pencil.rotation.set(0,0,Math.PI/2);pencil.rotation.order='YXZ';pencil.rotation.y=-0.6;pencil.position.set(6.3,0.06,1.75);sc.add(pencil);
+
+// daylight from a window: warm key + soft fill
+sc.add(new THREE.HemisphereLight('#FFF6E8','#CBBFA6',0.55));
+const sun=new THREE.DirectionalLight('#FFF1DC',2.4); sun.position.set(-6,10,-3); sun.castShadow=true;
+sun.shadow.mapSize.set(4096,4096); sun.shadow.radius=6; sun.shadow.bias=-0.0004;
+Object.assign(sun.shadow.camera,{left:-4,right:12,top:8,bottom:-8,near:1,far:40}); sc.add(sun);
+r.render(sc,cam); document.body.dataset.ready='1';
+</script></body></html>
